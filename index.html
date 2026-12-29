@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Das verstummte Schloss</title>
-<meta name="description" content="Sprechspiel für Kinder, die den Laut SCH in Sätzen üben. Eine Katze führt mit kurzen Sätzen zum Selberlesen. Das Kind antwortet zu zwei Bildern mit einem Satz, hört sich an und malt danach graue Märchenbilder aus. Mit Münzen zieht es eine Prinzessin um. Eine 1-Minuten-Messung zeigt den Verlauf als Kurve. Ein Elternteil markiert nebenbei fehlende SCH.">
+<meta name="description" content="Sprechspiel für Kinder, die den Laut SCH in Sätzen üben. Eine Katze führt mit kurzen Sätzen zum Selberlesen. Das Kind antwortet zu zwei Bildern mit einem Satz, hört sich an und malt danach graue Märchenbilder aus. In Bildergeschichten erzählt es frei. Mit Münzen zieht es eine Prinzessin um. Eine 1-Minuten-Messung zeigt den Verlauf als Kurve. Ein Elternteil markiert nebenbei fehlende SCH.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fff6e6">
@@ -62,20 +62,24 @@ button:disabled{opacity:.35;cursor:default}
 .kleider button{display:grid;justify-items:center;align-content:space-between;gap:2px;background:#fff;padding:10px 6px;font-size:15px;line-height:1.15}
 .kleider button>svg{width:100%;height:72px}.kleider [aria-pressed=true]{box-shadow:0 0 0 4px var(--blau)}
 .preis{display:flex;align-items:center;gap:5px;color:#6b6480;min-height:24px}.preis svg{width:20px}
-.ankleide{height:100%;background:#ffd9e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#bild .ankleide>svg{flex:1;max-height:620px;min-height:0}#bild .muenzen svg{width:38px;height:38px}
+.ankleide{position:relative;height:100%;background:#ffd9e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#bild .ankleide>svg{flex:1;max-height:620px;min-height:0;position:relative}#bild .ankleide>.hinter{position:absolute;inset:0;max-height:none}.ankleide .reihe{position:relative;background:#fff6e6e6;border-radius:20px;padding:8px 14px}
+.fach{width:100%}h3{margin:6px 0 8px;font-size:19px}
+.start{display:flex;gap:16px;justify-content:center;width:100%}.start button{flex:1;max-width:190px;display:grid;justify-items:center;gap:4px;font-size:22px;font-weight:700;color:#fff;background:var(--rot);border-radius:26px;padding:14px;box-shadow:0 6px 0 #8f1f41}.start #gesch{background:var(--blau);box-shadow:0 6px 0 #134b5f}.start svg{width:54px;height:54px}
+.streifen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,42vh)}.streifen div{position:relative;border-radius:18px;overflow:hidden;background:#fff}.streifen svg{display:block;width:100%}.streifen b{position:absolute;left:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;width:100%}.galerie button{padding:0;overflow:hidden;aspect-ratio:400/500;background:#fff}.galerie svg{width:100%;height:100%;display:block;pointer-events:none}.galerie [aria-pressed=true]{box-shadow:0 0 0 4px var(--blau)}#bild .muenzen svg{width:38px;height:38px}
 .fest{position:sticky;top:-16px;z-index:1;background:var(--paper);padding:12px 0}
 .links{justify-content:flex-start}h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
 .seite{width:100%;max-width:640px;display:grid;gap:14px}.seite p{margin:0}
-.zaehler{display:grid;grid-template-columns:1fr 1fr;gap:14px}.zaehler button{min-height:130px;font-size:19px;font-weight:700;background:var(--blau);color:#fff}.zaehler #weg{background:var(--rot)}.zaehler b{display:block;font-size:48px;line-height:1}
+.zaehler{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.alltag{background:#fff;border-radius:18px;padding:14px 16px;display:grid;gap:10px}.alltag h3{margin:0}.alltag [aria-pressed=true]{background:var(--blau);color:#fff}.zaehler button{min-height:64px;font-size:17px;font-weight:700;background:var(--blau);color:#fff}.zaehler .weg{background:var(--rot)}.zaehler h3{grid-column:1/-1;margin:0}.zaehler b{font-size:28px;margin-right:10px;vertical-align:-3px}
 #langsam[aria-pressed=true]{background:var(--ink);color:#fff}.rotknopf{background:var(--rot);color:#fff}
 #kurve{background:#fff;border-radius:18px;height:220px;touch-action:pan-y}#kurve text{font-size:13px;fill:#6b6480}#kurve .wert{font-size:16px;font-weight:700;fill:var(--ink)}
 .liste>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e3d0a8}.liste span{flex:1 1 190px}
 .zeit{width:min(100%,320px);height:10px;border-radius:5px;background:#f3dfb8;overflow:hidden}.zeit i{display:block;height:100%;background:var(--gelb);animation:fuell 60s linear both}@keyframes fuell{from{width:0}to{width:100%}}
 .probe{outline:4px dashed var(--rot);outline-offset:1px}.kleider .probe[aria-pressed=true]{box-shadow:none}
 .kauf{display:flex;align-items:center;gap:6px;background:var(--rot);color:#fff;font-weight:700}#bild .kauf svg{width:24px;height:24px}
-label{display:block;margin-top:8px}input{font:inherit;font-size:16px;color:var(--ink);width:100%;max-width:480px;min-height:44px;border:2px solid #d9c6a3;border-radius:12px;padding:6px 12px;background:#fff;-webkit-user-select:text;user-select:text}
+label{display:block;margin-top:8px}input,select{font:inherit;font-size:16px;color:var(--ink);width:100%;max-width:480px;min-height:44px;border:2px solid #d9c6a3;border-radius:12px;padding:6px 12px;background:#fff;-webkit-user-select:text;user-select:text}
 .fehler{color:#9c1c3f}
-@media(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:36% minmax(0,1fr)}#kind{gap:10px}.gross svg{height:17vh}.palette{gap:9px}.rund{width:88px;height:88px}}
+@media(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:36% minmax(0,1fr)}#kind{gap:10px}.streifen{width:min(100%,34vh)}.start button{padding:8px}.start svg{width:40px;height:40px}.gross svg{height:17vh}.palette{gap:9px}.rund{width:88px;height:88px}}
 @media(max-height:480px){.rund{width:76px;height:76px}#kind{gap:8px}.satz .wer{max-width:84px}.satz .was{max-width:104px;border-radius:16px}#eltern{min-height:0}h1{font-size:28px}.katze svg{width:56px}#sagt{font-size:16px;padding:8px 14px}.palette{gap:8px;grid-template-columns:repeat(10,minmax(0,1fr));width:100%}}
 @media(prefers-reduced-motion:reduce){.rund.an{animation:none;outline:8px solid #c8335f40}}
 </style>
@@ -88,7 +92,7 @@ label{display:block;margin-top:8px}input{font:inherit;font-size:16px;color:var(-
 <script>
 {
 // ---------- Inhalt: Wörter (4. Fall) und Satzmuster ----------
-const WOERTER = Object.fromEntries(`schatz einen Schatz|schaf ein Schaf|schiff ein Schiff|schere eine Schere|schokolade eine Schokolade|schuh einen Schuh|schal einen Schal|schuessel eine Schüssel|schachtel eine Schachtel|schaufel eine Schaufel|tasche eine Tasche|flasche eine Flasche|muschel eine Muschel|dusche eine Dusche|kirsche eine Kirsche|fisch einen Fisch|tisch einen Tisch|frosch einen Frosch|busch einen Busch|hirsch einen Hirsch|schloss ein Schloss|schluessel einen Schlüssel|schlange eine Schlange|schmetterling einen Schmetterling|schnecke eine Schnecke|schneemann einen Schneemann|schwein ein Schwein|schwan einen Schwan|schwert ein Schwert|schrank einen Schrank|stern einen Stern|stein einen Stein|stiefel einen Stiefel|stuhl einen Stuhl|zauberstab einen Zauberstab|spiegel einen Spiegel|spinne eine Spinne|gespenst ein Gespenst|strumpf einen Strumpf|specht einen Specht`
+const WOERTER = Object.fromEntries(`schatz einen Schatz|schaf ein Schaf|schiff ein Schiff|schere eine Schere|schokolade eine Schokolade|schuh einen Schuh|schal einen Schal|schuessel eine Schüssel|schachtel eine Schachtel|schaufel eine Schaufel|tasche eine Tasche|flasche eine Flasche|muschel eine Muschel|dusche eine Dusche|kirsche eine Kirsche|fisch einen Fisch|tisch einen Tisch|frosch einen Frosch|busch einen Busch|hirsch einen Hirsch|schloss ein Schloss|schluessel einen Schlüssel|schlange eine Schlange|schmetterling einen Schmetterling|schnecke eine Schnecke|schneemann einen Schneemann|schwein ein Schwein|schwan einen Schwan|schwert ein Schwert|schrank einen Schrank|stern einen Stern|stein einen Stein|stiefel einen Stiefel|stuhl einen Stuhl|zauberstab einen Zauberstab|spiegel einen Spiegel|spinne eine Spinne|gespenst ein Gespenst|strumpf einen Strumpf|specht einen Specht|schlitten einen Schlitten|schildkroete eine Schildkröte|schirm einen Schirm|schnuller einen Schnuller|schleife eine Schleife|taschenlampe eine Taschenlampe|geschenk ein Geschenk|rutsche eine Rutsche|kutsche eine Kutsche|schaukel eine Schaukel|spiegelei ein Spiegelei|strauss einen Strauß|stift einen Stift|schwamm einen Schwamm|waschmaschine eine Waschmaschine|kuscheltier ein Kuscheltier|waescheleine eine Wäscheleine|wischmopp einen Wischmopp|fischernetz ein Fischernetz|tintenfisch einen Tintenfisch|haifisch einen Haifisch|schreibtisch einen Schreibtisch`
   .split('|').map(z => { const [k,art,wort] = z.split(' '); return [k,{art,wort}]; }));
 // Jedes Muster ergibt 3 SCH: Verb + 2 Bilder. Die Katze stellt nur die Frage, der Satz steht nirgends.
 const MUSTER = [
@@ -100,6 +104,15 @@ const MUSTER = [
   {verb:'tauscht',   tausch:true, frage:a => `Was tauscht ${a}?<br>Und wogegen?`},
   {verb:'schleppt',  frage:a => `Puh, ist das schwer!<br>Was schleppt ${a} nach Hause?`},
   {verb:'bestellt',  frage:a => `Der Zauberladen hat offen!<br>Was bestellt ${a}?`},
+  {verb:'streichelt', frage:a => `Oh, wie weich!<br>Was streichelt ${a}?`},
+  {verb:'schrubbt',  frage:a => `Igitt, alles voller Matsch!<br>Was schrubbt ${a}?`},
+  {verb:'bestaunt',  frage:a => `${a} macht große Augen.<br>Was bestaunt ${a}?`},
+  {verb:'schmückt',  frage:a => `Morgen ist ein Fest!<br>Was schmückt ${a}?`},
+  {verb:'verspeist', frage:a => `Achtung, Quatsch-Satz!<br>Was verspeist ${a} zum Frühstück?`},
+  {verb:'wäscht',    frage:a => `Heute ist Waschtag!<br>Was wäscht ${a}?`},
+  {verb:'erwischt',  frage:a => `Zack! ${a} passt gut auf.<br>Was erwischt ${a}?`},
+  {verb:'mischt',    frage:a => `Der Zauberkessel blubbert.<br>Was mischt ${a} hinein?`},
+  {verb:'fischt',    frage:a => `${a} sitzt am Teich.<br>Was fischt ${a} heraus?`},
 ];
 const SAETZE = 6, TROPFEN = 3;    // 6 x 3 = 18 Flächen pro Bild
 const MAX_SEK = 20;
@@ -115,6 +128,7 @@ const BILD = {
 };
 const KATZE = svg('0 0 140 140', `<path d="M104 118q34-6 24-44" stroke="#d9772b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M36 132q-4-50 34-50t34 50z" fill="#ee9342"/><path d="M54 132q-2-32 16-32t16 32z" fill="#ffe9cf"/><path d="M32 52L30 12l28 18zM108 52l2-40-28 18z" fill="#ee9342"/><path d="M37 34l-1-12 12 8zM103 34l1-12-12 8z" fill="#f7b6a8"/><ellipse cx="70" cy="58" rx="42" ry="34" fill="#ee9342"/><path d="M62 25h5v15h-5zM73 25h5v15h-5z" fill="#c9651f"/><ellipse cx="70" cy="72" rx="20" ry="14" fill="#ffe9cf"/><circle cx="52" cy="54" r="6" fill="#2b2a4a"/><circle cx="88" cy="54" r="6" fill="#2b2a4a"/><circle cx="54" cy="52" r="2" fill="#fff"/><circle cx="90" cy="52" r="2" fill="#fff"/><path d="M65 64h10l-5 6z" fill="#c8335f"/><ellipse cx="70" cy="77" rx="4.500" ry="5.500" fill="#8f1f41"/><path d="M44 70l-26-4m26 10l-25 5m77-11l26-4m-26 10l25 5" stroke="#8a4a1b" stroke-width="2"/>`);
 const I = {
+  buch: svg('0 0 24 24','<path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2z" fill="#fff"/><path d="M12 6v14" stroke="#1f6f8b" stroke-width="1.500"/>'),
   mikro: svg('0 0 24 24','<rect x="8.500" y="2" width="7" height="13" rx="3.500" fill="#fff"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>'),
   stopp: svg('0 0 24 24','<rect x="5" y="5" width="14" height="14" rx="2.500" fill="#fff"/>'),
   play: svg('0 0 24 24','<path d="M7 4l14 8-14 8z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'),
@@ -167,6 +181,40 @@ Object.assign(BILD, {
   specht: k(52,58,50,'#cdeaa0')+p('M88 0h22v120H88z','#96603a')+li('M96 14v22M103 50v26M95 84v22','#75431f',3)+p('M56 40q24 6 24 40l-10 32-12-20q-24-20-14-46z','#2b2a4a')+p('M50 52q18 6 14 38-24-12-14-38z','#fff')+k(54,34,17,'#fff')+p('M36 30q4-24 32-18 8 6 6 22-14-10-38-4z','#e0394f')+p('M68 30l22 5-22 6z','#8d9aa8')+auge(58,33,3)+li('M72 84l16-4M70 92l18 2','#ff8f33',3.500),
 });
 
+// Zweite Lieferung: 14 weitere Wörter
+Object.assign(BILD, {
+  schlitten: li('M14 96h84q14-2 10-16','#8d9aa8',6)+li('M30 94V66M60 94V66M88 94V66','#7a4a2b',6)+p('M12 54h92v12H12z','#c98046')+p('M12 54h92v4H12z','#edbd7e')+li('M104 60Q116 40 98 28','#e0394f',4),
+  schildkroete: el(24,66,16,14,'#8cc26a')+p('M34 78h16v24H34zM78 78h16v24H78zM100 78l16 8-16 4z','#8cc26a')+p('M28 82q4-50 40-50t40 50z','#4c9c43')+p('M56 40h24l8 18-20 14-20-14zM34 66l12-6 14 12v10H30zM102 66l-12-6-14 12v10h30z','#77b85c')+p('M26 80h84v8H26z','#d9b45c')+auge(19,62,3)+li('M13 72q6 4 11 0','#2d6627',3),
+  schirm: li('M60 20v78q0 12-11 12t-11-10','#7a4a2b',6)+p('M8 62Q12 12 60 12t52 50q-9-9-18 0-8-9-17 0-8-9-17 0-9-9-17 0-9-9-17 0-9-9-18 0z','#e0394f')+p('M43 62q0-40 17-50 17 10 17 50-8-9-17 0-9-9-17 0z','#ffd23f')+li('M60 12V5','#7a4a2b',4),
+  schnuller: '<circle cx="60" cy="90" r="19" fill="none" stroke="#3d7fe0" stroke-width="9"/>'+p('M44 54q-10-40 16-42 26 2 16 42z','#f7d9a8')+p('M48 40q-2-20 10-24-4 14-2 34z','#fff3dc')+p('M20 62q0-14 40-14t40 14-40 18-40-18z','#ff8fc0')+k(60,64,8,'#fff'),
+  schleife: p('M56 62L34 112l14-6 8 12 10-50zM64 62l22 50-14-6-8 12-10-50z','#c12d6d')+p('M60 52Q20 10 10 30t8 48q20 2 42-26zM60 52q40-42 50-22t-8 48q-20 2-42-26z','#ff6fae')+p('M60 52Q36 40 20 44q14 8 40 8zM60 52q24-12 40-8-14 8-40 8z','#c12d6d')+el(60,53,11,13,'#ff9dc8'),
+  taschenlampe: p('M72 34l46-22v84L72 74z','#ffe98a')+p('M8 42h42v24H8z','#3d7fe0')+p('M50 38l24-10v52L50 70z','#2a5cab')+p('M70 26h8v56h-8z','#1d3f78')+p('M22 38h14v8H22z','#e0394f')+p('M8 42h42v7H8z','#6fa3f0'),
+  geschenk: p('M16 50h88v60H16z','#9159cf')+p('M10 34h100v20H10z','#a974e0')+p('M52 34h16v76H52z','#ffd23f')+p('M60 34Q28 30 30 14q14-10 30 20zM60 34q32-4 30-20-14-10-30 20z','#ffd23f')+p('M60 34q-20-6-20-14 8-2 20 14zM60 34q20-6 20-14-8-2-20 14z','#e79d12'),
+  rutsche: li('M24 110V20M44 110V20','#3d7fe0',6)+li('M24 90h20M24 72h20M24 54h20M24 36h20','#3d7fe0',5)+p('M40 30q22 0 32 34t42 34v14Q76 114 60 74 50 48 40 46z','#e0394f')+p('M40 30q22 0 32 34t42 34v5Q78 100 66 66 56 38 40 37z','#ff7d8d')+li('M22 18q12-12 24 0','#ffd23f',6),
+  kutsche: li('M14 78Q4 60 14 46','#e79d12',5)+p('M24 42Q28 14 62 14t38 28l-6 40H32z','#ff8fc0')+p('M40 44q2-16 20-16t20 16v14H40z','#c4e7f2')+p('M24 42h76l-2 8H25z','#ffd23f')+li('M62 28v30','#ffd23f',4)+p('M52 6h20l-4 8H56z','#ffd23f')+[34,88].map(x=>`<circle cx="${x}" cy="92" r="16" fill="#fff6e6" stroke="#e79d12" stroke-width="6"/>`+li(`M${x-13} 92h26M${x} 79v26`,'#e79d12',3)).join(''),
+  schaukel: li('M20 112L36 12h48l16 100','#7a4a2b',7)+li('M46 14l-4 66M74 14l4 66','#8d9aa8',3)+p('M34 78h52v9H34z','#e0394f')+li('M8 112h104','#5bb04f',5),
+  spiegelei: p('M60 14q24-6 34 14t14 38-22 32-36 8-32-10-8-34 8-34 42-14z','#fff','stroke="#d5cdbd" stroke-width="3"')+k(58,60,21,'#ffc83d')+k(51,53,6,'#ffe99a'),
+  strauss: li('M60 100L34 44M60 100V34M60 100l26-56M60 100L46 60M60 100l16-40','#4c9c43',4)+[[32,38,'#e0394f'],[60,26,'#ffd23f'],[88,38,'#9159cf'],[45,56,'#ff8fc0'],[75,56,'#3d9de0']].map(([x,y,c])=>[0,72,144,216,288].map(w=>k((x+9*Math.sin(w*Math.PI/180)).toFixed(1),(y-9*Math.cos(w*Math.PI/180)).toFixed(1),7.500,c)).join('')+k(x,y,5,'#fff')).join('')+p('M36 72h48l-16 42H52z','#fff','stroke="#cfd6dc" stroke-width="2"')+p('M45 90h30l-3 8H48z','#e0394f'),
+  stift: '<g transform="rotate(40 60 60)">'+p('M48 20h24v66H48z','#3d7fe0')+p('M48 20h8v66h-8z','#6fa3f0')+p('M48 86h24l-12 26z','#f3dcc0')+p('M56 103h8l-4 9z','#2b2a4a')+p('M48 10q12-8 24 0v10H48z','#ff8fc0')+p('M48 18h24v6H48z','#b9c4cf')+'</g>',
+  schwamm: p('M14 42q4-8 12-6l68-4q10 0 12 10v44q0 10-10 10l-70 4q-10 0-12-10z','#ffd23f')+p('M14 72l92-6v20q0 10-10 10l-70 4q-10 0-12-10z','#5bb04f')+[[32,50,5],[52,58,4],[70,46,6],[90,54,4],[42,44,3]].map(([x,y,r])=>el(x,y,r+1,r,'#e0a81e')).join('')+[[96,24,9],[110,34,5],[80,18,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d9f1fa" stroke="#7cc4e0" stroke-width="2"/>`).join(''),
+});
+Object.assign(BILD, {
+  waschmaschine: p('M18 8h84v104H18z','#eef2f6','stroke="#b9c4cf" stroke-width="3"')+p('M18 8h84v20H18z','#cfd8e0')+k(32,18,5,'#3d7fe0')+p('M62 13h32v10H62z','#2b2a4a')+k(60,70,31,'#8d9aa8')+k(60,70,24,'#c4e7f2')+p('M37 72q12-9 23 0t23 0q0 22-23 22T37 72z','#4fb3e0')+p('M50 60l10-8 10 8-4 14H54z','#e0394f')+k(46,84,4,'#fff')+k(74,82,3,'#fff'),
+  kuscheltier: k(34,26,13,'#b5793f')+k(86,26,13,'#b5793f')+k(34,26,6,'#f3cfa3')+k(86,26,6,'#f3cfa3')+el(28,76,12,17,'#b5793f')+el(92,76,12,17,'#b5793f')+el(60,84,32,28,'#c98a4b')+el(60,88,19,18,'#f3cfa3')+el(38,108,15,10,'#b5793f')+el(82,108,15,10,'#b5793f')+k(60,42,29,'#c98a4b')+el(60,52,14,10,'#f3cfa3')+el(60,47,5,3.500,'#2b2a4a')+auge(48,38,3.500)+auge(72,38,3.500)+li('M54 54q6 5 12 0','#2b2a4a',2.500)+p('M60 72l-16-7v14zM60 72l16-7v14z','#e0394f'),
+  waescheleine: li('M8 112V16M112 112V16','#7a4a2b',6)+li('M8 24q52 16 104 0','#8d9aa8',3)+p('M20 30l10-2q5 6 10 1l10 2 4 12-8 3v26H26V46l-8-3z','#3d7fe0')+p('M60 32h16v44l12 8q4 10-6 11L62 84q-4-3-2-10z','#5bb04f')+p('M60 42h16v7H60z','#ffd23f')+p('M88 30h18v40l-9-7-9 7z','#e0394f')+li('M28 25v8M46 28v7M64 29v7M74 29v7M92 26v8M102 24v8','#e79d12',4),
+  wischmopp: li('M74 6L52 70','#3d7fe0',7)+p('M36 66h36l4 12H30z','#e0394f')+li('M36 78Q26 92 14 104M44 78q-6 16-14 30M54 78v32M62 78q4 16 12 30M70 78q8 12 20 24','#f0e6d2',9)+li('M40 80q-6 14-18 26M58 80q2 16 6 30','#d5c7a8',3)+el(94,104,18,6,'#a9dbe8')+k(100,86,5,'#d9f1fa')+k(110,74,3.500,'#d9f1fa'),
+  fischernetz: li('M12 110L56 54','#a8622f',8)+'<ellipse cx="76" cy="34" rx="32" ry="22" transform="rotate(-38 76 34)" fill="none" stroke="#7a4a2b" stroke-width="6"/>'+p('M50 52Q58 96 90 92 112 74 101 16 88 48 50 52z','#cfe8ef','opacity=".75"')+li('M58 56Q72 80 98 80M66 52Q82 68 106 62M76 48Q90 54 106 44M66 78Q78 62 88 34M80 92Q92 68 98 26','#5f8fa3',2)+`<g transform="translate(66 52) scale(.33)">${BILD.fisch}</g>`,
+  tintenfisch: li('M38 74Q14 80 18 104M48 80Q34 94 40 112M58 82v32M72 80q14 14 8 32M82 74q24 6 20 30','#7b45b8',9)+p('M24 52Q24 8 60 8t36 44q0 32-36 32T24 52z','#9159cf')+k(47,48,10,'#fff')+k(73,48,10,'#fff')+auge(48,49,5)+auge(72,49,5)+li('M50 68q10 8 20 0','#2b2a4a',3)+k(40,24,4,'#b98be8')+k(54,17,3,'#b98be8'),
+  haifisch: p('M4 100q14-8 28 0t28 0 28 0 28 0v16H4z','#4fb3e0')+p('M96 58l20-26q-2 24 0 48-10-4-20-14z','#6f8597')+p('M52 36L70 8q8 14 6 32z','#6f8597')+p('M6 62Q30 28 66 34q28 6 36 28-14 24-50 26Q22 86 6 62z','#8ba2b4')+p('M12 68q40 14 84 2-14 18-44 18-26 0-40-20z','#eef4f8')+li('M20 72l5 5 5-4 5 5 5-4 5 5 5-4','#2b2a4a',2)+auge(34,54,4)+li('M56 52q-4 7 0 14M64 52q-4 7 0 14','#5f7485',2.500)+p('M54 80l8 22 12-24z','#6f8597'),
+  schreibtisch: p('M14 60h9v52h-9zM97 60h9v52h-9z','#7a4a2b')+p('M68 60h32v40H68z','#b56f38')+li('M68 74h32M68 88h32','#7a4a2b',2)+k(84,68,2.500,'#ffd23f')+k(84,81,2.500,'#ffd23f')+k(84,95,2.500,'#ffd23f')+p('M6 50h108v11H6z','#c98046')+li('M24 48V32l16-14','#3d7fe0',4)+p('M34 10l18 12-12 12z','#ffd23f')+p('M16 46h18v5H16z','#3d7fe0')+p('M56 44h32v7H56z','#fff','stroke="#cfd6dc"')+li('M92 48V30M98 48V28','#e0394f',4),
+});
+const NEUE_WOERTER = 'waschmaschine tintenfisch kuscheltier haifisch rutsche schreibtisch waescheleine wischmopp kutsche fischernetz taschenlampe schlitten schildkroete schirm schnuller schleife geschenk schaukel spiegelei strauss stift schwamm'.split(' ');
+// Wo steckt das SCH? Alles, was hier nicht steht, hat es am Anfang eines Wortes oder Wortteils.
+const MITTE = 'tasche flasche muschel dusche kirsche rutsche kutsche taschenlampe waschmaschine kuscheltier waescheleine wischmopp fischernetz'.split(' ');
+const ENDE = 'fisch tisch frosch busch hirsch tintenfisch haifisch schreibtisch'.split(' ');
+const SCHWER = [...MITTE, ...ENDE], LEICHT = Object.keys(WOERTER).filter(w => !SCHWER.includes(w) && w !== 'schloss' && w !== 'schrank');
+const VERB_MITTE = ['wünscht','tauscht','wäscht','erwischt','mischt','fischt'];
+
 // ---------- Figuren ----------
 const HAAR = ['#7a4326','#3a2c28','#c98a3a','#a9a4a0','#b5502b','#e0b860'], HEMD = ['#e0394f','#3d7fe0','#5bb04f','#9159cf','#ff8f33','#2bb3ad'];
 const mensch = i => svg('0 0 120 130', p('M12 130q4-42 48-42t48 42z',HEMD[i%6])+p('M50 74h20v18q-10 8-20 0z','#eebf99')+(i%2 ? '' : p('M28 46q0-34 32-34t32 34v36H28z',HAAR[i%6]))+k(60,52,29,'#f9d2b0')+p('M30 50q-2-38 30-38t30 38q-8-18-24-20-16 14-36 20z',HAAR[i%6])+auge(49,54,3.500)+auge(71,54,3.500)+li('M50 66q10 8 20 0','#c8335f',3.500));
@@ -193,16 +241,43 @@ const KLEIDER = {
   stiefel:  {ort:'schuhe', name:'Stiefel', preis:4, bild:p('M36 150h18v27H28q0-9 8-11zM66 150h18v16q8 2 8 11H66z','#ffd23f')+li('M28 177h26M66 177h26','#b87a0c',4)},
   schal:    {ort:'extra', name:'Schal', preis:3, bild:p('M42 72q18 10 36 0v10q-18 10-36 0z','#e0394f')+p('M66 80h11v32H66z','#b92740')+p('M66 96h11v6H66z','#ffd23f')},
   tasche:   {ort:'extra', name:'Tasche', preis:4, bild:li('M72 82L44 118','#7a2b57',3)+p('M32 114h22l3 20H29z','#d1589a')+p('M32 114h22l1 8q-12 6-24 0z','#b0417c')+k(43,122,2.500,'#ffd23f')},
-  fluegel:  {ort:'extra', hinten:true, name:'Schmetterlings-Flügel', preis:10, bild:p('M56 96Q30 44 4 62q-10 34 48 44zM64 96q26-52 52-34 10 34-48 44z','#9159cf')+p('M54 102Q14 104 16 134q26 12 42-26zM66 102q40 2 38 32-26 12-42-26z','#ff8fc0')+k(18,74,6,'#ffd23f')+k(102,74,6,'#ffd23f')},
+  fluegel:  {ort:'extra', hinten:true, schnitt:'-4 50 128 96', name:'Schmetterlings-Flügel', preis:10, bild:p('M56 96Q30 44 4 62q-10 34 48 44zM64 96q26-52 52-34 10 34-48 44z','#9159cf')+p('M54 102Q14 104 16 134q26 12 42-26zM66 102q40 2 38 32-26 12-42-26z','#ff8fc0')+k(18,74,6,'#ffd23f')+k(102,74,6,'#ffd23f')},
 };
-const AUSSCHNITT = {kleid:'8 74 104 100', kopf:'20 -12 80 50', hand:'76 8 48 82', schuhe:'22 146 76 34', extra:'22 66 66 72'};
-const GRUND = {kleid:'blau', kopf:'krone', hand:'stab', schuhe:'', extra:''};
+const AUSSCHNITT = {kleid:'8 74 104 100', kopf:'20 -12 80 50', hand:'76 8 48 82', schuhe:'22 146 76 34', extra:'22 66 66 72', begleiter:'0 0 120 120', platz:'0 0 200 300'};
+const GRUND = {kleid:'blau', kopf:'krone', hand:'stab', schuhe:'', extra:'', begleiter:'', platz:'rosa'};
+// Zweite Lieferung: Kleider, Begleiter und Hintergründe
+Object.assign(KLEIDER, {
+  schnee:   {ort:'kleid', name:'Schneekleid', preis:7, bild:rock('#dff3fb','#b9dfee',[[52,104],[72,122],[42,136],[62,148],[86,146]].map(([x,y])=>li(`M${x-6} ${y}h12M${x-3} ${y-5}l6 10M${x+3} ${y-5}l-6 10`,'#5fb4d6',2)).join('')+p('M41 90q19 10 38 0l2 8q-21 10-42 0z','#fff'))},
+  regenbogen:{ort:'kleid', name:'Regenbogenkleid', preis:9, bild:rock('#e0394f','#c52d42',[['M34 106q26 8 52 0','#ff8f33'],['M31 117q29 9 58 0','#ffd23f'],['M28 128q32 10 64 0','#5bb04f'],['M25 139q35 11 70 0','#3d7fe0'],['M22 150q38 12 76 0','#9159cf']].map(([d,c])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="11"/>`).join(''))},
+  ritter:   {ort:'kleid', name:'Ritterrüstung', preis:10, bild:rock('#b9c4cf','#93a0ad',p('M42 92q18 12 36 0l4 22q-22 12-44 0z','#dbe3ea')+li('M33 118q27 9 54 0M28 134q32 11 64 0M22 150q38 12 76 0','#6f7c8a',3)+st(60,102,9,'#ffd23f'))},
+  spange:   {ort:'kopf', name:'Schmetterlings-Spange', preis:5, bild:p('M78 24Q66 4 58 12q-2 12 20 16zM78 24Q90 4 98 12q2 12-20 16zM78 27q-14 2-10 12 10 2 10-10zM78 27q14 2 10 12-10 2-10-10z','#9159cf')+li('M78 20v14','#2b2a4a',3)},
+  kranz:    {ort:'kopf', name:'Sternenkranz', preis:6, bild:li('M36 34Q60 12 84 34','#e79d12',4)+[[38,30,8],[48,22,9],[60,18,11],[72,22,9],[82,30,8]].map(([x,y,r])=>st(x,y,r,'#ffd23f')).join('')},
+  muschelh: {ort:'hand', name:'Muschel', preis:4, bild:`<g transform="translate(84 44) scale(.32)">${BILD.muschel}</g>`},
+  schokoh:  {ort:'hand', name:'Schokolade', preis:4, bild:`<g transform="translate(82 40) scale(.34)">${BILD.schokolade}</g>`},
+  schlittschuhe:{ort:'schuhe', name:'Schlittschuhe', preis:6, bild:p('M36 150h18v20H30q-2-8 6-10zM66 150h18v10q8 2 6 10H66z','#fff','stroke="#b9c4cf" stroke-width="1.500"')+li('M28 177h28M64 177h28M36 170v7M50 170v7M70 170v7M84 170v7','#6f7c8a',3)},
+  umhang:   {ort:'extra', hinten:true, schnitt:'0 70 120 104', name:'Schwarzer Umhang', preis:8, bild:p('M44 78Q14 110 6 168q54 14 108 0-8-58-38-90z','#3a2f55')+p('M44 78Q26 110 22 170q38 6 76 0-4-60-22-92z','#e0394f')},
+  b_schnecke:{ort:'begleiter', name:'Schnecke', preis:5, bild:BILD.schnecke},
+  b_schmetterling:{ort:'begleiter', name:'Schmetterling', preis:5, bild:BILD.schmetterling},
+  b_frosch: {ort:'begleiter', name:'Frosch', preis:6, bild:BILD.frosch},
+  b_schaf:  {ort:'begleiter', name:'Schaf', preis:8, bild:BILD.schaf},
+  b_schwein:{ort:'begleiter', name:'Schwein', preis:8, bild:BILD.schwein},
+  b_schildkroete:{ort:'begleiter', name:'Schildkröte', preis:9, bild:BILD.schildkroete},
+  b_schlange:{ort:'begleiter', name:'Schlange', preis:10, bild:BILD.schlange},
+  b_gespenst:{ort:'begleiter', name:'Gespenst', preis:12, bild:BILD.gespenst},
+  rosa:     {ort:'platz', name:'Rosa Zimmer', preis:0, bild:p('M-200-200h800v1000h-800z','#ffd9e6')},
+  garten:   {ort:'platz', name:'Schlossgarten', preis:6, bild:p('M-200-200h800v1000h-800z','#aee0f2')+p('M-200 220q200-60 400 0t400-20v600h-800z','#8cc26a')+`<g transform="translate(110 96) scale(.95)">${BILD.schloss}</g>`+`<g transform="translate(-10 170) scale(.6)">${BILD.busch}</g>`+k(40,46,20,'#ffd65c')},
+  strand:   {ort:'platz', name:'Strand', preis:7, bild:p('M-200-200h800v1000h-800z','#bfe6f5')+p('M-200 150h800v300h-800z','#4fb3e0')+p('M-200 220q200-30 400 0t400 0v500h-800z','#ffe3a3')+`<g transform="translate(120 74) scale(.75)">${BILD.schiff}</g>`+`<g transform="translate(8 236) scale(.35)">${BILD.muschel}</g>`+k(50,46,20,'#ffd65c')},
+  nacht:    {ort:'platz', name:'Sternenhimmel', preis:8, bild:p('M-200-200h800v1000h-800z','#3b2f7a')+[[30,40,9],[80,24,7],[130,60,10],[180,30,8],[170,120,9],[20,130,8],[60,90,6],[190,190,7],[10,210,7]].map(a=>st(...a,'#ffd23f')).join('')+p('M-200 240q200-40 400 0t400 0v500h-800z','#5a4aa3')},
+});
+const ORTE = {kleid:'Kleider', kopf:'Für den Kopf', hand:'Für die Hand', schuhe:'Schuhe', extra:'Dazu', begleiter:'Begleiter', platz:'Hintergrund'};
 const prinzessin = (tracht = S.an) => {
   const an = o => KLEIDER[tracht[o]]?.bild || '', ex = KLEIDER[tracht.extra];
-  return svg('0 -12 120 194', (ex?.hinten ? ex.bild : '')+p('M36 50q-8 44 4 58h40q12-14 4-58z','#7a4326')+(an('schuhe') || p('M42 160h14v16H38zM66 160h14l4 16H66z','#f6c9a5'))+an('kleid')
+  const bei = KLEIDER[tracht.begleiter];
+  return svg(bei ? '-40 -12 160 194' : '0 -12 120 194', (ex?.hinten ? ex.bild : '')+p('M36 50q-8 44 4 58h40q12-14 4-58z','#7a4326')+(an('schuhe') || p('M42 160h14v16H38zM66 160h14l4 16H66z','#f6c9a5'))+an('kleid')
     +li('M42 92q-14 14-14 30M78 92q14 4 20-18','#f6c9a5',8)+k(60,50,25,'#f9d2b0')+p('M34 48q2-28 26-28t26 28q-14-2-22-14-10 14-30 14z','#7a4326')
-    +auge(51,52)+auge(69,52)+li('M53 62q7 6 14 0','#c8335f',3)+an('kopf')+(ex && !ex.hinten ? ex.bild : '')+an('hand'));
+    +auge(51,52)+auge(69,52)+li('M53 62q7 6 14 0','#c8335f',3)+an('kopf')+(ex && !ex.hinten ? ex.bild : '')+an('hand')+(bei ? `<g transform="translate(-38 118) scale(.5)">${bei.bild}</g>` : ''));
 };
+const hintergrund = (tracht = S.an) => `<svg class="hinter" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(KLEIDER[tracht.platz] || KLEIDER.rosa).bild}</svg>`;
 // ---------- Ausmalbilder: je 18 Flächen. Z.farben[id] = gewählte Farbe, sonst grau ----------
 const FARBEN = {Rot:'#e0394f', Orange:'#ff8f33', Gelb:'#ffd23f', Grün:'#5bb04f', Türkis:'#2bb3ad', Blau:'#3d7fe0', Lila:'#9159cf', Rosa:'#ff8fc0', Braun:'#96603a', Weiß:'#ffffff'};
 const GRAU = ['#d3d6da','#e6e8ea','#b7bcc2','#f0f1f3','#a4a9b0','#dcdfe2'];
@@ -271,19 +346,68 @@ const SZENEN = [
   + g('Schnecke',3,q('M190 526q-4-14 10-16l-6-40q12-10 20 2l6 36h88q14 4 14 18z')) + g('Schneckenhaus',5,o(276,476,34)+s('M276 442a34 34 0 010 68 40 40 0 000-68z'))
   + `<g pointer-events="none">${li('M276 476a7 7 0 017 7 14 14 0 01-27-5 21 21 0 0141-4','#2b2a4a',2.500)}${li('M198 470l-8-20M210 470l4-22','#2b2a4a',3)}${k(190,449,5,'#2b2a4a')}${k(214,447,5,'#2b2a4a')}</g>`+mund('M196 492q5 5 11 2');
 }},
+{ name:'Zauberschule', start:'Psst! Der Nebel ist durch das Schlüsselloch in die Zauberschule geschlüpft.', fertig:'In der Zauberschule sprudelt es wieder bunt!', zeichne(g) {
+  const stern = (x,y,r) => q(`M${x} ${y-r}l${r*.3} ${r*.7} ${r*.7} ${r*.3} -${r*.7} ${r*.3} -${r*.3} ${r*.7} -${r*.3} -${r*.7} -${r*.7} -${r*.3} ${r*.7} -${r*.3}z`);
+  return g('Nachthimmel',0,q('M-900-400h2200v1200h-2200z')) + g('Mond',1,q('M60 134a42 42 0 1030 74 46 46 0 01-30-74z')) + g('Sterne',3,[[130,150,14],[196,132,10],[360,150,14],[30,280,12],[378,260,10]].map(a=>stern(...a)).join(''))
+  + g('Hügel',2,q('M-900 480q500-90 1100-60t1100 30v400h-2200z'))
+  + g('Schulturm',5,q('M288 250h64v220h-64z')+s('M328 250h24v220h-24z')) + g('Turmdach',4,q('M276 250l44-96 44 96z')+s('M320 154l44 96h-28z'))
+  + g('Schulhaus',1,q('M96 330h200v140H96z')+s('M262 330h34v140h-34z')) + g('Schuldach',4,q('M80 330l34-70h164l34 70z')+s('M250 260h28l34 70h-40z'))
+  + g('Schultor',2,q('M172 470v-54a26 26 0 0152 0v54z')+s('M196 391h4v79h-4z')) + g('Schulfenster',3,q('M114 400v-28a14 14 0 0128 0v28zM246 400v-28a14 14 0 0128 0v28zM307 320v-26a13 13 0 0126 0v26z')) + g('Uhr',0,o(196,298,24)) + mund('M196 298v-14M196 298l10 5')
+  + g('Zauberbuch',4,q('M20 560q36-14 70 4 34-18 70-4v44q-36-12-70 6-34-18-70-6z')) + g('Buchseiten',3,q('M28 552q34-12 62 6 28-18 62-6v42q-34-10-62 6-28-16-62-6z')) + mund('M90 560v38M40 566q20-6 38 4M40 580q20-6 38 4M102 570q18-10 38-4M102 584q18-10 38-4')
+  + g('Feuer',1,q('M222 620q-20-26 4-46 4 12 12 14 0-24 20-38 6 20 18 26 8-8 8-18 24 18 14 44 8-2 12-10 12 18-4 28z')) + g('Kessel',4,q('M212 508h112q18 60-18 84h-76q-36-24-18-84z')+s('M296 508h28q18 60-18 84h-24q28-34 14-84z')+q('M204 496h128v16H204z')) + g('Zaubertrank',0,q('M216 496q4-16 20-12 6-18 26-12 18-14 30 2 22-4 28 22z')+o(236,456,8)+o(280,440,11)+o(306,462,6))
+  + g('Zauberhut',2,q('M344 536q2-60 34-80-4 18 2 28 8 28 8 52z')+`<ellipse cx="366" cy="540" rx="38" ry="10"/>`) + g('Hutband',3,q('M344 520q22 8 43 0l1 14q-22 8-45 0z'));
+}},
+{ name:'Schneeland', start:'Brrr! Der Nebel hat das Schneeland verschluckt. Der Schneemann friert.', fertig:'Das Schneeland glitzert und der Schneemann strahlt!', zeichne(g) {
+  const tanne = (x,y) => q(`M${x} ${y-150}l34 56h-16l28 48h-18l30 48h-116l30-48h-18l28-48h-16z`);
+  return g('Himmel',0,q('M-900-400h2200v1200h-2200z')) + g('Sonne',1,o(66,176,36)) + g('Berge',2,q('M-900 470V380l250-120 250 140 280-170 96-20 100 120 90-150 130 170 300-120 700 130v90z'))
+  + g('Schneegipfel',3,q('M76 210l46 55-22-4-14 14-20-14-24 8zM166 180l40 54-20-6-16 14-14-14-20 4z')) + g('Schnee',5,q('M-900 450q500-70 1100-30t1100 0v400h-2200z'))
+  + g('Baumstämme',4,q('M54 440h16v26H54zM340 432h16v26h-16z')) + g('Linke Tanne',2,tanne(62,444)) + g('Rechte Tanne',4,tanne(348,436))
+  + g('Schneemann',3,q('M168 430l-46-24M250 430l46-26')+o(208,470,58)+o(208,372,40)+s('M240 422q26 20 26 48 0 58-58 58 48-36 32-106z'))
+  + g('Schal',1,q('M174 394q34 18 68 0v18q-34 18-68 0z')+q('M224 406h20v60h-20z')) + g('Hut',4,q('M162 344h92v12h-92zM178 288h60v58h-60z')) + g('Nase',1,q('M206 370l40 10-40 8z'))
+  + blick(194,364,5)+blick(222,364,5)+mund('M190 392q-2 0-4-3')+`<g pointer-events="none">${k(208,440,4,'#2b2a4a')}${k(208,464,4,'#2b2a4a')}${k(208,488,4,'#2b2a4a')}</g>`
+  + g('Kufen',5,q('M262 592h110q18-2 16-22h8q4 32-24 32H262z')) + g('Schlitten',2,q('M264 560h106v14H264zM278 574h8v20h-8zM344 574h8v20h-8z')) + g('Geschenk',1,q('M286 512h60v48h-60z')+s('M330 512h16v48h-16z')) + g('Geschenkband',3,q('M311 512h10v48h-10zM316 512q-28-2-24-16 12-6 24 16 12-22 24-16 4 14-24 16z'))
+  + g('Pinguin',4,q('M56 552q0-58 36-58t36 58q0 50-36 50t-36-50zM56 540l-18 28 18 0zM128 540l18 28-18 0zM68 600h20v8H62zM96 600h20l6 8H96z')) + g('Pinguinbauch',3,q('M70 556q0-34 22-34t22 34q0 38-22 38t-22-38z'))
+  + blick(82,516,6)+blick(102,516,6)+`<g pointer-events="none">${p('M86 524h12l-6 9z','#ff8f33')}</g>`;
+}},
+{ name:'Weltraum', start:'Drei, zwei, eins, los! Der Nebel ist ins Weltall geschwebt. Alle Sterne sind stumpf.', fertig:'Die Sterne strahlen und die Rakete startet!', zeichne(g) {
+  const stern = (x,y,r) => q(`M${x} ${y-r}l${r*.3} ${r*.7} ${r*.7} ${r*.3} -${r*.7} ${r*.3} -${r*.3} ${r*.7} -${r*.3} -${r*.7} -${r*.7} -${r*.3} ${r*.7} -${r*.3}z`);
+  return g('Weltall',4,q('M-900-400h2200v1200h-2200z')) + g('Sterne',3,[[40,150,12],[230,140,12],[376,300,12],[30,330,12],[150,300,9],[260,250,9],[350,420,11],[60,440,10]].map(a=>stern(...a)).join(''))
+  + g('Kometenschweif',5,q('M250 176l120-46-8 22 34-6-28 22 26 6-120 34z')) + g('Komet',1,o(246,192,20))
+  + g('Großer Planet',2,o(104,228,50)+s('M136 190q40 60-20 88 50-6 38-60-4-18-18-28z')) + g('Planetenring',1,q('M58 210Q10 236 24 254q30 22 104-10t74-62q-6-14-52-4 26 2 24 12-10 22-66 44t-74 12q-6-10 14-36z')) + g('Kleiner Planet',0,o(338,340,28)+s('M326 316q20 4 20 26t-18 26a28 28 0 01-2-52z'))
+  + g('Mondboden',5,q('M-900 540q400-90 1100-40t1100 0v400h-2200z')) + g('Krater',2,`<ellipse cx="60" cy="580" rx="34" ry="11"/><ellipse cx="330" cy="596" rx="40" ry="12"/><ellipse cx="190" cy="606" rx="24" ry="7"/>`)
+  + g('Raketenfeuer',1,q('M180 482h48q6 34-10 44-4-8-8-10-2 20-8 30-8-10-8-30-6 2-8 10-14-14-6-44z')) + g('Flossen',4,q('M172 420q-36 20-32 66l36-18zM236 420q36 20 32 66l-36-18z')) + g('Rakete',3,q('M168 480q-14-110 36-166 50 56 36 166z')+s('M204 314q50 56 36 166h-18q14-90-18-166z')) + g('Raketenspitze',0,q('M176 360q8-28 28-46 20 18 28 46-28 10-56 0z')) + g('Bullauge',1,o(204,402,19))
+  + g('Antennen',5,q('M296 474l-10-28 5-2 12 28zM330 474l10-28-5-2-12 28z')+o(287,440,8)+o(339,440,8)) + g('Außerirdischer',0,q('M276 500q0-34 37-34t37 34q0 20-10 28l14 40h-18l-6 16h-34l-6-16h-18l14-40q-10-8-10-28z')) + g('Alienbauch',3,`<ellipse cx="313" cy="554" rx="16" ry="18"/>`)
+  + blick(298,498,7)+blick(313,490,8)+blick(328,498,7)+mund('M302 516q11 8 22 0') + `<g pointer-events="none">${li('M104 590v-74','#fff',4)}</g>` + g('Fahne',4,q('M106 514q20-10 40 0v28q-20-10-40 0z'));
+}},
+{ name:'Schmetterlingsgarten', start:'Hatschi! Der Nebel kitzelt im Garten. Kein Schmetterling hat mehr Farbe.', fertig:'Der Garten blüht und die Schmetterlinge tanzen!', zeichne(g) {
+  const falter = (x,y,m) => `<g transform="translate(${x} ${y}) scale(${m})">`, blatt = Array.from({length:12},(_,i)=>`<ellipse cx="0" cy="-34" rx="9" ry="18" transform="translate(326 330) rotate(${i*30})"/>`).join('');
+  return g('Himmel',0,q('M-900-400h2200v1200h-2200z')) + g('Sonne',1,o(338,160,36)) + g('Hügel',5,q('M-900 440q500-120 1100-40t1100-20v400h-2200z'))
+  + g('Zaun',3,[8,52,96,140,184,228,272,372].map(x=>q(`M${x} 476v-80l10-14 10 14v80z`)).join('')+q('M-900 416h2200v12h-2200zM-900 450h2200v12h-2200z')) + g('Wiese',2,q('M-900 474q600-30 1100-6t1100-6v500h-2200z'))
+  + g('Obere Flügel',1,falter(140,240,1)+q('M-4 6Q-44-90-104-66q-26 60 98 92zM4 6q40-96 100-72 26 60-98 92z')+'</g>') + g('Untere Flügel',4,falter(140,240,1)+q('M-6 26q-80 0-66 62 50 26 68-44zM6 26q80 0 66 62-50 26-68-44z')+'</g>')
+  + `<g pointer-events="none">${el(140,270,8,48,'#2b2a4a')}${li('M136 224q-6-28-24-34M144 224q6-28 24-34','#2b2a4a',3)}${k(76,212,9,'#fff')}${k(204,212,9,'#fff')}</g>`
+  + g('Kleiner Falter',3,falter(262,200,1)+q('M0 4q-14-36-34-24-6 22 34 30zM0 4q14-36 34-24 6 22-34 30zM0 12q-26 0-20 22 14 8 20-16zM0 12q26 0 20 22-14 8-20-16z')+'</g>')
+  + g('Stängel',4,q('M321 360h10v150h-10zM326 440q30-30 44-10-14 22-44 24zM326 470q-30-30-44-10 14 22 44 24zM30 500h7v70h-7zM68 490h7v80h-7zM106 502h7v70h-7z')) + g('Sonnenblume',1,blatt) + g('Blumenmitte',2,o(326,330,22))
+  + g('Tulpen',5,[[33,484],[71,474],[109,486]].map(([x,y])=>q(`M${x-18} ${y-26}l10 10 8-16 8 16 10-10v24q-2 18-18 18t-18-18z`)).join(''))
+  + g('Pilzstiel',3,q('M164 560q6-30 0-50h34q-6 20 0 50z')) + g('Pilzhut',1,q('M140 514q2-46 41-46t41 46q-40 12-82 0z')) + `<g pointer-events="none">${k(166,494,6,'#fff')}${k(192,484,7,'#fff')}${k(202,504,5,'#fff')}</g>`
+  + g('Teich',0,`<ellipse cx="292" cy="578" rx="100" ry="34"/>`) + g('Seerose',1,q('M344 588l-20-14 12-2-4-16 14 10 8-14 8 14 14-10-4 16 12 2-20 14z'))
+  + g('Frosch',4,o(256,534,12)+o(288,534,12)+q('M238 552q0-20 34-20t34 20q18 6 14 30h-96q-4-24 14-30z')) + g('Froschbauch',3,`<ellipse cx="272" cy="574" rx="20" ry="10"/>`) + blick(256,533,7)+blick(288,533,7)+mund('M256 554q16 8 32 0');
+}},
 ];
-const szene = () => SZENEN[S.bild % SZENEN.length];
+const szene = () => SZENEN[Z.bild % SZENEN.length];
 const rahmen = () => hoch() ? ['0 118 400 500','xMidYMid meet'] : ['0 0 400 640','xMidYMax slice'];
 const nebelwert = () => (.5*(1-Object.keys(Z.farben).length/18)).toFixed(2);
-const ausmalbild = () => {
-  const g = (id,grau,d) => `<g data-f="${id}" role="button" aria-label="${id}" fill="${Z.farben[id] || GRAU[grau]}" stroke="#2b2a4a" stroke-opacity=".32" stroke-width="1.5" stroke-linejoin="round">${d}</g>`;
+const ausmalbild = (farben = Z.farben, bild = Z.bild) => {
+  const sz = SZENEN[bild % SZENEN.length], aktiv = farben === Z.farben;
+  const g = (id,grau,d) => `<g data-f="${id}" role="button" aria-label="${id}" fill="${farben[id] || GRAU[grau]}" stroke="#2b2a4a" stroke-opacity=".32" stroke-width="1.5" stroke-linejoin="round">${d}</g>`;
   const [v,a] = rahmen();
-  return `<svg viewBox="${v}" preserveAspectRatio="${a}" role="group" aria-label="${szene().name} zum Ausmalen">${szene().zeichne(g)}<path id="nebel" pointer-events="none" d="M-900 486q325-40 650-8t650-8 900 14v70q-325-36-650 0t-650 0-900 0z" fill="#fff" opacity="${nebelwert()}"/></svg>`;
+  return `<svg viewBox="${v}" preserveAspectRatio="${a}" role="group" aria-label="${sz.name}">${sz.zeichne(g)}${!aktiv ? '' : `<path id="nebel" pointer-events="none" d="M-900 486q325-40 650-8t650-8 900 14v70q-325-36-650 0t-650 0-900 0z" fill="#fff" opacity="${nebelwert()}"/>`}</svg>`;
 };
 
 // ---------- Spielstand: bleibt nur in diesem Browser ----------
-const S = Object.assign({muenzen:0, besitz:[], an:{...GRUND}, bild:0, stapel:[], menschen:'Mama, Papa, Oma, Opa', katzen:'', messungen:[]}, (() => { try { return JSON.parse(localStorage.getItem('sch-spiel')) || {}; } catch { return {}; } })());
+const S = Object.assign({muenzen:0, besitz:[], an:{...GRUND}, bild:0, stapel:[], menschen:'Mama, Papa, Oma, Opa', katzen:'', messungen:[], muster:[], geschichten:[], galerie:[], alltag:[], schwerpunkt:'mitte', stand:0}, (() => { try { return JSON.parse(localStorage.getItem('sch-spiel')) || {}; } catch { return {}; } })());
 const merken = () => { try { localStorage.setItem('sch-spiel', JSON.stringify(S)); } catch {} };
+
+S.an = {...GRUND, ...S.an};
 
 // ---------- Zustand einer Runde ----------
 const $ = id => document.getElementById(id);
@@ -291,23 +415,51 @@ const sicher = t => t.replace(/[&<>"']/g, z => `&#${z.charCodeAt(0)};`);
 const Z = {};
 const mischen = a => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 // Wörter kommen von einem gemischten Stapel: alle 40 sind dran, bevor sich eines wiederholt
-const zieh = verboten => {
-  let i = S.stapel.findIndex(w => WOERTER[w] && !verboten.includes(w));
-  if (i < 0) { S.stapel = [...S.stapel, ...mischen(Object.keys(WOERTER))]; i = S.stapel.findIndex(w => WOERTER[w] && !verboten.includes(w)); }
-  return S.stapel.splice(i,1)[0];
+const zieh = (verboten, aus) => {
+  const passt = w => aus.includes(w) && !verboten.includes(w);
+  if (!S.stapel.some(passt)) S.stapel.push(...mischen(aus.filter(w => !S.stapel.includes(w))));
+  return S.stapel.splice(S.stapel.findIndex(passt),1)[0];
 };
 const liste = t => t.split(',').map(n => n.trim()).filter(Boolean);
 const figuren = () => { const f = [...liste(S.menschen).map((n,i) => ({name:sicher(n), bild:mensch(i)})), ...liste(S.katzen).map((n,i) => ({name:sicher(n), bild:tier(i)}))]; return f.length ? f : [{name:'Mama', bild:mensch(0)}]; };
-const neu = () => Object.assign(Z, {saetze:[], nr:0, farben:{}, tropfen:0, pinsel:FARBEN.Rosa, urteile:[], wahl:null, nochmal:false});
+// Alte Spielstände bekommen zuerst das Neue: neue Wörter, neue Satzmuster, neue Bilder
+if (S.stand < 5) {
+  const gespielt = S.muenzen || S.besitz.length || S.bild || S.stapel.length;
+  if (gespielt) { S.stapel = mischen(NEUE_WOERTER); S.muster = mischen(['wäscht','erwischt','mischt','fischt','streichelt','schrubbt','bestaunt','schmückt','verspeist']); S.bild = 4; }
+  S.stand = 5; merken();
+}
+const neu = () => Object.assign(Z, {art:'satz', anzahl:SAETZE, bild:S.bild, saetze:[], geschichten:[], nr:0, farben:{}, tropfen:0, pinsel:FARBEN.Rosa, urteile:[], wahl:null, nochmal:false, fertig:false});
+// Nimmt n verschiedene Einträge vom Stapel; erst wenn alle dran waren, geht es von vorne los
+const vomStapel = (name, alle, n) => {
+  const raus = [];
+  while (raus.length < Math.min(n, alle.length)) {
+    let i = S[name].findIndex(x => alle.includes(x) && !raus.includes(x));
+    if (i < 0) { S[name].push(...mischen(alle)); i = S[name].findIndex(x => alle.includes(x) && !raus.includes(x)); }
+    raus.push(S[name].splice(i,1)[0]);
+  }
+  return raus;
+};
 const ziehSaetze = () => {
   const f = figuren(); let wer = [], schon = [];
-  Z.saetze = mischen(MUSTER.filter(m => !m.zwei || f.length > 1)).slice(0,SAETZE).map(m => {
+  const verben = MUSTER.filter(m => !m.zwei || f.length > 1).map(m => m.verb), fest = S.schwerpunkt === 'mitte';
+  // Schwerpunkt Mitte/Ende: 4 von 6 Verben und mindestens ein Bild pro Satz üben SCH in der Mitte oder am Ende
+  const wahl = fest ? [...vomStapel('muster', VERB_MITTE, 4), ...vomStapel('muster', verben.filter(v => !VERB_MITTE.includes(v)), 2)] : vomStapel('muster', verben, SAETZE);
+  const leicht = mischen([1,1,0,0,0,0]);
+  Z.saetze = mischen(wahl).map((v,i) => {
+    const m = MUSTER.find(x => x.verb === v);
     if (wer.length < 2) wer = [...wer, ...mischen(f)];
     const a = wer.shift(), b = f.length > 1 ? mischen(f.filter(x => x !== a))[0] : a;
-    const w1 = zieh([...schon, 'schloss', 'schrank']); schon.push(w1);
-    const w2 = m.ort || zieh([...schon, 'schloss', 'schrank']); schon.push(w2);
+    const w1 = zieh(schon, fest ? SCHWER : [...SCHWER, ...LEICHT]); schon.push(w1);
+    const w2 = m.ort || zieh(schon, !fest ? [...SCHWER, ...LEICHT] : leicht[i] ? LEICHT : SCHWER); schon.push(w2);
     return {m, a, b, bilder:[w1,w2]};
   });
+  merken();
+};
+
+const ziehGeschichten = () => {
+  Z.art = 'geschichte'; Z.anzahl = 2;
+  Z.geschichten = vomStapel('geschichten', GESCHICHTEN.map(g => g.id), 2).map(id => { const [a,b] = mischen(figuren()); return {g:GESCHICHTEN.find(g => g.id === id), a, b:b || a}; });
+  const auf = mischen(AUFGABEN); Z.geschichten.forEach((x,i) => { x.aufgabe = auf[i]; });
   merken();
 };
 
@@ -354,17 +506,113 @@ $('kind').addEventListener('click', e => { const b = e.target.closest('.was'); i
 function start() {
   neu();
   zeige(`${szene().start}<br><b>Sprich mit mir und mal alles bunt!</b>`,
-    `<div class="gross">${prinzessin()}</div><button class="rund" id="los" aria-label="Los">${I.play}</button><div class="reihe">${muenzen()}<button id="schrank">Prinzessin umziehen</button></div>`,
-    `<details><summary>Für Eltern: ${messStand()}</summary><div class="reihe links"><button id="messen" class="ja">1 Minute erzählen</button><button id="verlauf">Verlauf und Zählen</button></div><p>Zum Messen erst auf „1 Minute erzählen“ tippen, dann dem Kind das iPad geben. Nicht ans SCH erinnern, sonst messt ihr das Üben und nicht den Alltag. Stockt es, nur fragen: „Und dann?“</p><label for="menschen">Wer kommt in den Sätzen vor? Mit Komma trennen.</label><input id="menschen" value="${sicher(S.menschen)}" autocomplete="off"><label for="katzen">Katzen</label><input id="katzen" value="${sicher(S.katzen)}" autocomplete="off"><p>Namen, Münzen, Messwerte und Aufnahmen der Messung bleiben nur in diesem Browser. Übungssätze werden nicht gespeichert.</p><p>${SAETZE} Sätze pro Bild. Während das Kind malt, tippt ihr unten an, wo ein SCH gefehlt hat. Bitte nicht vorsprechen. Die Katze stellt eine Frage, das Kind antwortet mit einem ganzen Satz. Ist ein Bild unklar: antippen, dann steht das Wort da.</p></details>`);
+    `<div class="gross">${prinzessin()}</div><div class="start"><button id="los">${I.mikro}Sätze</button><button id="gesch">${I.buch}Geschichte</button></div><div class="reihe">${muenzen()}<button id="schrank">Prinzessin umziehen</button>${S.galerie.length ? '<button id="bilder">Meine Bilder</button>' : ''}</div>`,
+    `<details><summary>Für Eltern: ${messStand()}</summary><div class="reihe links"><button id="messen" class="ja">1 Minute erzählen</button><button id="verlauf">Verlauf und Zählen</button></div><p>Zum Messen erst auf „1 Minute erzählen“ tippen, dann dem Kind das iPad geben. Nicht ans SCH erinnern, sonst messt ihr das Üben und nicht den Alltag. Stockt es, nur fragen: „Und dann?“</p><label for="menschen">Wer kommt in den Sätzen vor? Mit Komma trennen.</label><input id="menschen" value="${sicher(S.menschen)}" autocomplete="off"><label for="katzen">Katzen</label><input id="katzen" value="${sicher(S.katzen)}" autocomplete="off"><label for="schwerpunkt">Schwerpunkt der Sätze</label><select id="schwerpunkt"><option value="mitte">SCH in der Mitte und am Ende</option><option value="alles">Alles gemischt</option></select><p>Namen, Münzen, Messwerte und Aufnahmen der Messung bleiben nur in diesem Browser. Übungssätze werden nicht gespeichert.</p><p><b>Sätze:</b> 6 Sätze pro Bild. <b>Geschichte:</b> 2 Geschichten zu je 4 Bildern pro Bild, das ist näher am Alltag. Dort weist nichts aufs SCH hin, bitte auch nicht daran erinnern. Während das Kind malt, tippt ihr unten an, wo ein SCH gefehlt hat. Bitte nicht vorsprechen. Die Katze stellt eine Frage, das Kind antwortet mit einem ganzen Satz. Ist ein Bild unklar: antippen, dann steht das Wort da.</p></details>`);
   for (const f of ['menschen','katzen']) $(f).addEventListener('input', e => { S[f] = e.target.value; merken(); });
+  $('schwerpunkt').value = S.schwerpunkt; $('schwerpunkt').addEventListener('change', e => { S.schwerpunkt = e.target.value; merken(); });
   klick('messen', erzaehlen); klick('verlauf', verlauf);
   klick('schrank', () => schrank(start));
-  klick('los', async () => {
-    $('los').disabled = true;
-    ziehSaetze();   // mit den aktuellen Namen
+  if (S.galerie.length) klick('bilder', () => galerie());
+  const los = (ziehen, erste) => async () => {
+    $('los').disabled = $('gesch').disabled = true;
+    ziehen();   // mit den aktuellen Namen
     try { await oeffnen(); ohneMikro = ''; } catch (e) { ohneMikro = grund(e); } finally { stromAus(); }
-    sprechen();
+    erste();
+  };
+  klick('los', los(ziehSaetze, sprechen)); klick('gesch', los(ziehGeschichten, geschichteSprechen));
+}
+
+// ---------- Bildergeschichten: zu 4 Bildern frei erzählen ----------
+const innen = s => s.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+const GRUENDE = {
+  tag: p('M0 0h120v120H0z','#bfe6f5')+p('M0 84q40-14 120 0v36H0z','#8cc26a')+k(102,16,9,'#ffd65c'),
+  nacht: p('M0 0h120v120H0z','#3b2f7a')+p('M0 88q50-12 120 0v32H0z','#5a4aa3')+[[14,14],[44,8],[78,18],[108,34],[8,46]].map(([x,y])=>st(x,y,5,'#ffd23f')).join(''),
+  zimmer: p('M0 0h120v120H0z','#ffe3c2')+p('M0 86h120v34H0z','#c98f5c')+p('M0 84h120v4H0z','#a8703d'),
+  wasser: p('M0 0h120v120H0z','#4fb3e0')+p('M0 100q40-10 120 0v20H0z','#ffe3a3')+[[12,30],[20,18],[106,44],[100,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#fff" stroke-width="1.500"/>`).join(''),
+  see: p('M0 0h120v120H0z','#bfe6f5')+p('M0 74q15-7 30 0t30 0 30 0 30 0v46H0z','#4fb3e0')+k(102,16,9,'#ffd65c'),
+  schnee: p('M0 0h120v120H0z','#cfe6f2')+p('M0 80q50-14 120 0v40H0z','#fff')+[[14,20],[40,10],[70,26],[104,14],[24,48],[98,52]].map(([x,y])=>k(x,y,2.500,'#fff')).join(''),
+};
+const EXTRAS = {
+  frage: k(60,60,50,'#fff')+`<text x="60" y="88" text-anchor="middle" font-size="80" font-weight="700" fill="#c8335f">?</text>`,
+  funken: [[60,50,46],[16,22,20],[104,24,18],[20,96,18],[100,92,22]].map(([x,y,r],i)=>st(x,y,r,['#ffd23f','#ff8fc0','#fff'][i%3])).join(''),
+  schlaf: `<g font-weight="700" fill="#2b2a4a" stroke="#fff" stroke-width="8" paint-order="stroke"><text x="10" y="110" font-size="44">z</text><text x="42" y="74" font-size="56">z</text><text x="78" y="36" font-size="44">z</text></g>`,
+  herz: p('M60 104Q4 66 14 34 28 6 60 36 92 6 106 34q10 32-46 70z','#e0394f'),
+  sonne: k(60,60,34,'#ffc83d')+Array.from({length:8},(_,i)=>`<path d="M54 14h12L60 0z" fill="#ffc83d" transform="rotate(${i*45} 60 60)"/>`).join(''),
+};
+// Bild: [Grund, [Motiv, x, y, Größe in % der Kachel], ...]; A und B sind Figuren aus der Familie
+const GESCHICHTEN = [
+  {id:'schluessel', text:a=>`${a} findet im Schrank einen Schlüssel.<br>Zu welchem Schloss gehört er?`, b:[['zimmer',['schrank',4,12,74],['A',62,46,52]],['zimmer',['A',6,40,60],['schluessel',62,20,48]],['tag',['schloss',36,12,76],['A',4,58,46]],['nacht',['schatz',8,48,56],['frage',68,20,44]]]},
+  {id:'schule', text:a=>`${a} schläft in der Zauberschule ein.<br>Beim Aufwachen ist alles anders!`, b:[['zimmer',['A',12,42,60],['schlaf',62,8,42]],['zimmer',['funken',6,4,90],['zauberstab',36,34,50]],['see',['frosch',26,40,66]],['zimmer',['frosch',4,54,50],['B',58,42,56],['frage',36,4,34]]]},
+  {id:'schuh', text:a=>`${a} sucht einen Schuh.<br>Wer hat ihn versteckt?`, b:[['zimmer',['A',12,40,60],['frage',70,10,36]],['nacht',['gespenst',10,16,66],['schuh',66,62,42]],['nacht',['A',4,44,56],['gespenst',58,24,58]],['tag',['gespenst',8,28,54],['schuh',62,62,44],['herz',66,18,32]]]},
+  {id:'muschel', text:(a,b)=>`${a} und ${b} tauchen nach einer Muschel.<br>Was ist darin?`, b:[['see',['schiff',18,14,70],['A',4,8,34],['B',74,10,34]],['wasser',['muschel',50,56,50],['fisch',6,14,48]],['wasser',['muschel',28,52,54],['stern',38,12,42]],['nacht',['stern',36,2,44],['A',4,50,50],['B',58,50,50]]]},
+  {id:'schwein', text:()=>'Ein Schwein will ins Schloss.<br>Aber wer liegt da vor der Tür?', b:[['tag',['schloss',44,8,66],['schwein',2,58,48]],['tag',['schlange',42,34,62],['schwein',2,60,44]],['tag',['schwein',2,48,50],['schokolade',44,14,34],['schlange',58,46,54]],['zimmer',['schwein',2,48,50],['schlange',54,46,52],['herz',42,10,28]]]},
+  {id:'schneemann', text:a=>`Der Schneemann schwitzt!<br>Kann ${a} ihm helfen?`, b:[['schnee',['schneemann',24,18,72]],['tag',['schneemann',8,38,62],['sonne',64,4,44]],['tag',['schneemann',34,40,60],['schirm',30,0,64],['A',0,62,42]],['schnee',['schneemann',48,28,62],['A',2,54,50],['schlitten',30,76,36]]]},
+  {id:'rennen', text:()=>'Die Schnecke und der Hirsch laufen um die Wette.<br>Wer gewinnt?', b:[['tag',['schnecke',2,56,48],['hirsch',54,26,62]],['tag',['hirsch',8,34,62],['schlaf',62,6,42]],['tag',['schnecke',20,48,56],['stiefel',74,58,30]],['tag',['schnecke',4,54,50],['stern',14,8,44],['hirsch',60,40,52]]]},
+  {id:'schrank', text:a=>`Im Schrank raschelt es.<br>${a} macht die Tür auf!`, b:[['zimmer',['schrank',36,4,82],['frage',4,8,34],['A',0,58,44]],['zimmer',['spinne',22,4,76]],['zimmer',['spinne',44,10,64],['schal',4,48,48]],['zimmer',['tisch',28,50,60],['schokolade',44,30,28],['A',0,46,46],['spinne',76,34,44]]]},
+  {id:'schaf', text:()=>'Ein Schaf findet einen Zauberstab.<br>Was zaubert es?', b:[['tag',['schaf',4,42,58],['zauberstab',62,44,46]],['tag',['funken',6,2,90],['schaf',28,46,50]],['tag',['schmetterling',18,8,72]],['tag',['schaf',4,50,52],['frage',58,12,48]]]},
+  {id:'seefahrt', text:a=>`${a} fährt mit dem Schiff los.<br>Was taucht da aus dem Wasser auf?`, b:[['see',['schiff',26,18,68],['A',2,8,40]],['see',['schiff',2,34,52],['schlange',52,30,62]],['see',['schildkroete',46,50,60],['schiff',2,20,48]],['tag',['A',2,44,54],['schatz',50,48,54],['herz',40,8,30]]]},
+  {id:'geschenk', text:(a,b)=>`${a} schenkt ${b} eine Schachtel.<br>Da bewegt sich etwas!`, b:[['zimmer',['A',0,44,54],['schachtel',34,52,38],['B',60,44,54]],['zimmer',['schachtel',20,38,66],['frage',38,2,38]],['zimmer',['schachtel',8,50,50],['frosch',54,28,54]],['see',['frosch',4,52,48],['B',62,40,52],['schwan',36,24,40]]]},
+  {id:'dusche', text:()=>'Das Schwein ist schmutzig.<br>Die Dusche spritzt in alle Richtungen!', b:[['tag',['schwein',16,34,70],['busch',78,36,40]],['zimmer',['dusche',26,2,74],['schwein',30,60,46]],['zimmer',['schwamm',4,8,42],['schwein',30,42,60],['schaf',66,4,42]],['nacht',['schwein',4,44,56],['schaf',52,44,56],['schlaf',38,4,34]]]},
+];
+const kachel = ([grund,...teile], a, b) => svg('0 0 120 120', GRUENDE[grund]+teile.map(([m,x,y,w]) => {
+  const fig = m === 'A' ? a : m === 'B' ? b : null, vb = fig ? fig.bild.match(/viewBox="0 0 (\d+)/)[1] : 120;
+  return `<g transform="translate(${Math.min(x,99-w)*1.2} ${y*1.2}) scale(${(w*1.2/vb).toFixed(3)})">${fig ? innen(fig.bild) : BILD[m] || EXTRAS[m]}</g>`;
+}).join(''));
+// Kleine Aufgabe zum Inhalt: Das Kind soll an die Geschichte denken, nicht an den Laut. Darum steht hier nichts vom SCH.
+const AUFGABEN = ['Erfinde ein lustiges Ende!', 'Gib allen einen Namen!', 'Sag auch, was die Figuren reden!', 'Verrate erst ganz am Ende, wie es ausgeht!', 'Erzähl auch, was danach passiert!', 'Erzähl, wie es dort riecht und klingt!'];
+const ERZAEHL_SEK = 120;
+const gesch = () => Z.geschichten[Z.nr];
+const streifen = () => { const {g,a,b} = gesch(); return `<div class="streifen">${g.b.map((x,i) => `<div role="img" aria-label="Bild ${i+1}">${kachel(x,a,b)}<b>${i+1}</b></div>`).join('')}</div>`; };
+
+function geschichteSprechen() {
+  verwerfen();
+  const {g,a,b} = gesch();
+  zeige(`${g.text(a.name,b.name)}<br><b>${gesch().aufgabe}</b>`, `${streifen()}<button class="rund" id="rec" aria-label="${ohneMikro ? 'Weiter' : 'Aufnahme starten'}">${ohneMikro ? I.weiter : I.mikro}</button><p class="tipp" id="tipp">${ohneMikro ? 'Erzähl die Geschichte, dann tipp hier.' : 'Schau dir alle Bilder an. Dann erzähl!'}</p>`);
+  klick('rec', async () => {
+    if (ohneMikro) return geschichteHoeren();
+    if (rekorder) return rekorder.stop();
+    const b = $('rec'); b.disabled = true;
+    try {
+      await aufnehmen(ERZAEHL_SEK, blob => { if (blob) url = URL.createObjectURL(blob); geschichteHoeren(); });
+      b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
+      $('tipp').textContent = 'Ich höre zu. Geschichte aus? Tipp noch einmal!';
+    } catch (e) { stromAus(); rekorder = null; ohneMikro = grund(e); geschichteSprechen(); }
   });
+}
+function geschichteHoeren() {
+  zeige(url ? 'Was für eine Geschichte!<br>Magst du sie dir anhören?' : 'Was für eine Geschichte!',
+    `${streifen()}<div class="reihe">${url ? `<button class="rund blau" id="play" aria-label="Anhören">${I.play}</button>` : ''}<button class="rund" id="fertig" aria-label="Weiter">${I.weiter}</button></div>`);
+  if (url) klick('play', abspielen);
+  klick('fertig', geschichteMalen);
+}
+function geschichteMalen() {
+  Z.tropfen += 18/Z.anzahl; verdiene(5);
+  const n = []; let fertig = false;
+  zeige(`5 Münzen und ${18/Z.anzahl} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
+    `${tropfen()}${palette()}<button class="rund" id="next" aria-label="Weiter">${I.weiter}</button>${muenzen()}`,
+    `<p>Eltern: anhören und zählen.</p><div class="woerter">${url ? '<button id="play">Anhören</button>' : ''}<button id="gut">Richtig: 0</button><button id="weg">Gefehlt: 0</button><button id="undo">Zurück</button><button class="ok" id="ok" disabled>Fertig</button></div>`);
+  malbar(() => { if (!Z.tropfen) sage('Schön! Gefällt es dir?<br>Dann tipp auf den Pfeil.'); });
+  if (url) { ton?.pause(); klick('play', () => { if (ton && !ton.paused) { ton.pause(); $('play').textContent = 'Anhören'; } else { abspielen(); $('play').textContent = 'Stopp'; if (ton) ton.onended = () => { if ($('play')) $('play').textContent = 'Anhören'; }; } }); }
+  const zahl = () => { const r = n.filter(Boolean).length; $('gut').textContent = `Richtig: ${r}`; $('weg').textContent = `Gefehlt: ${n.length-r}`; $('ok').disabled = !n.length; };
+  klick('gut', () => { n.push(true); zahl(); }); klick('weg', () => { n.push(false); zahl(); }); klick('undo', () => { n.pop(); zahl(); });
+  const bewerten = () => {
+    fertig = true; ton?.pause();
+    const r = n.filter(Boolean).length;
+    Z.urteile.push({alle:n.length, ok:r, fehlt:[]});
+    $('eltern').innerHTML = `<p>Eltern: Danke, ${r} von ${n.length} notiert.</p>`;
+  };
+  klick('ok', bewerten);
+  klick('next', () => { if (!fertig && n.length) bewerten(); weiter(); });
+}
+
+// ---------- Galerie der fertigen Bilder ----------
+function galerie(gross = S.galerie.length-1) {
+  const b = S.galerie[gross];
+  zeige(b ? 'Das hast du alles ausgemalt!<br>Tipp auf ein Bild, dann wird es groß.' : 'Hier hängen bald deine fertigen Bilder.',
+    `<div class="galerie">${S.galerie.map((x,i) => `<button data-g="${i}" aria-label="${SZENEN[x.bild].name}" aria-pressed="${i === gross}">${ausmalbild(x.farben, x.bild)}</button>`).reverse().join('')}</div><button class="ja" id="heim">Zurück</button>`, '',
+    b ? ausmalbild(b.farben, b.bild) : ausmalbild());
+  klick('heim', start);
+  document.querySelectorAll('[data-g]').forEach(x => x.addEventListener('click', () => { const oben = $('spiel').scrollTop; galerie(+x.dataset.g); $('spiel').scrollTop = oben; }));
 }
 
 function sprechen() {
@@ -438,7 +686,7 @@ function malen() {
   }));
   const bewerten = () => {
     bewertet = true;
-    Z.urteile.push({ziele, fehlt:[...fehlt].map(i => ziele[i])});
+    Z.urteile.push({alle:ziele.length, ok:ziele.length-fehlt.size, fehlt:[...fehlt].map(i => ziele[i])});
     if ((fehlt.size === 0) === (Z.wahl === 'alle')) { verdiene(1); sage('Eine Extra-Münze!<br>Du hast genau hingehört.'); }
     $('eltern').innerHTML = '<p>Eltern: Danke, notiert.</p>';
   };
@@ -449,17 +697,18 @@ function malen() {
   });
 }
 
-function weiter() { Z.nochmal = false; Z.wahl = null; Z.nr++; if (Z.nr < SAETZE) return sprechen(); ende(); }
+function weiter() { Z.nochmal = false; Z.wahl = null; Z.nr++; if (Z.nr < Z.anzahl) return Z.art === 'satz' ? sprechen() : geschichteSprechen(); ende(); }
 
 function ende() {
   verwerfen();
-  const alle = Z.urteile.reduce((s,u) => s+u.ziele.length,0), weg = Z.urteile.flatMap(u => u.fehlt), ok = alle-weg.length;
+  const alle = Z.urteile.reduce((s,u) => s+u.alle,0), ok = Z.urteile.reduce((s,u) => s+u.ok,0), weg = Z.urteile.flatMap(u => u.fehlt);
+  if (!Z.fertig) { Z.fertig = true; S.galerie = [...S.galerie, {bild:Z.bild, farben:Z.farben}].slice(-24); S.bild = (Z.bild+1) % SZENEN.length; merken(); }
   zeige(`${szene().fertig}<br>Mal weiter, wenn du magst.`,
     `${tropfen()}${palette()}${muenzen()}<div class="reihe"><button id="schrank">Prinzessin umziehen</button><button id="neu" class="ja">Nächstes Bild</button></div>`,
-    `<details><summary>Für Eltern: Ergebnis</summary><p>${alle ? `${ok} von ${alle} SCH richtig (${Math.round(ok/alle*100)} %), ${Z.urteile.length} von ${SAETZE} Sätzen bewertet.` : 'Kein Satz bewertet.'} ${weg.length ? 'Gefehlt bei: '+[...new Set(weg)].map(w => `${w} (${weg.filter(x => x===w).length}×)`).join(', ')+'.' : ''}</p><p>Wird noch nicht gespeichert.</p></details>`);
-  malbar(() => {});
+    `<details><summary>Für Eltern: Ergebnis</summary><p>${alle ? `${ok} von ${alle} SCH richtig (${Math.round(ok/alle*100)} %), ${Z.urteile.length} von ${Z.anzahl} ${Z.art === 'satz' ? 'Sätzen' : 'Geschichten'} bewertet.` : 'Nichts bewertet.'} ${weg.length ? 'Gefehlt bei: '+[...new Set(weg)].map(w => `${w} (${weg.filter(x => x===w).length}×)`).join(', ')+'.' : ''}</p><p>Wird noch nicht gespeichert.</p></details>`);
+  malbar(merken);
   klick('schrank', () => schrank(ende));
-  klick('neu', () => { S.bild = (S.bild+1) % SZENEN.length; merken(); start(); });
+  klick('neu', start);
 }
 
 // ---------- Messung: 1 Minute frei erzählen, danach zählt ein Elternteil ----------
@@ -523,24 +772,29 @@ function danke(id, sicherDa) {
 
 const elternseite = html => { verwerfen(); $('bild').innerHTML = ausmalbild(); $('bild').className = ''; $('kind').innerHTML = `<div class="seite">${html}</div>`; $('eltern').innerHTML = ''; $('spiel').scrollTop = 0; };
 
+const LAGEN = ['Anfang','Mitte','Ende'];
+const lageText = m => m.lage.map(([r,f],i) => r+f ? `${LAGEN[i]} ${r} von ${r+f}` : '').filter(Boolean).join(', ');
+const ALLTAG = ['','fast nie','etwa halb','meistens','fast immer'];
+const heute = () => S.alltag.find(x => new Date(x.id).toDateString() === new Date().toDateString());
 async function zaehlen(id) {
-  const m = S.messungen.find(x => x.id === id), klicks = [];
+  const m = S.messungen.find(x => x.id === id), klicks = [];   // je Tipp: [Lage 0-2, 0 = richtig, 1 = gefehlt]
   let zurueck = false;
-  elternseite(`<h2>SCH zählen</h2><p>Aufnahme vom ${datum(id, true)}, ${m.dauer} Sekunden. Bei jedem SCH tippen, auch bei St und Sp am Wortanfang.</p>
+  const summe = () => LAGEN.map((_,l) => [0,1].map(f => klicks.filter(x => x[0] === l && x[1] === f).length));
+  elternseite(`<h2>SCH zählen</h2><p>Aufnahme vom ${datum(id, true)}, ${m.dauer} Sekunden. Bei jedem SCH tippen, je nachdem, wo es im Wort steht. St und Sp wie in „Stern“ zählen zum Anfang.</p>
     <div class="reihe"><button id="hoer" class="ja" disabled>Abspielen</button><button id="fuenf" disabled>5 Sekunden zurück</button><button id="langsam" aria-pressed="false" disabled>Langsamer</button></div>
-    <div class="zaehler"><button id="gut"><b id="ngut">0</b>SCH richtig</button><button id="weg"><b id="nweg">0</b>SCH gefehlt</button></div>
+    <div class="zaehler">${LAGEN.map((n,l) => `<h3>${n} <small>${['wie Schaf','wie Tasche','wie Fisch'][l]}</small></h3><button data-l3="${l},0"><b>0</b>richtig</button><button class="weg" data-l3="${l},1"><b>0</b>gefehlt</button>`).join('')}</div>
     <p id="stand" aria-live="polite">Noch nichts gezählt.</p>
     <div class="reihe"><button id="undo" disabled>Letztes zurücknehmen</button><button id="neu0" disabled>Neu zählen</button><button id="sichern" class="ja" disabled>Speichern</button><button id="spaeter">Abbrechen</button></div><p class="fehler" id="zfehler"></p>`);
   const malen2 = () => {
-    const r = klicks.filter(Boolean).length, f = klicks.length-r;
-    $('ngut').textContent = r; $('nweg').textContent = f;
+    const z = summe(), r = klicks.filter(x => !x[1]).length;
+    document.querySelectorAll('[data-l3]').forEach(b => { const [l,f] = b.dataset.l3.split(','); b.querySelector('b').textContent = z[l][f]; });
     $('stand').textContent = klicks.length ? `${r} von ${klicks.length} richtig (${Math.round(r/klicks.length*100)} %).${klicks.length < WENIG ? ` Unter ${WENIG} SCH ist der Wert sehr ungenau.` : ''}` : 'Noch nichts gezählt.';
     for (const b of ['undo','neu0','sichern']) $(b).disabled = !klicks.length;
   };
-  klick('gut', () => { klicks.push(true); malen2(); }); klick('weg', () => { klicks.push(false); malen2(); });
+  document.querySelectorAll('[data-l3]').forEach(b => b.addEventListener('click', () => { klicks.push(b.dataset.l3.split(',').map(Number)); malen2(); }));
   klick('undo', () => { klicks.pop(); malen2(); }); klick('neu0', () => { klicks.length = 0; malen2(); });
   klick('spaeter', () => { zurueck = true; verlauf(); });
-  klick('sichern', () => { zurueck = true; m.richtig = klicks.filter(Boolean).length; m.falsch = klicks.length-m.richtig; merken(); verlauf(); });
+  klick('sichern', () => { zurueck = true; m.lage = summe(); m.richtig = m.lage.reduce((s,x) => s+x[0],0); m.falsch = m.lage.reduce((s,x) => s+x[1],0); merken(); verlauf(); });
   const blob = await tonHolen(id);
   if (zurueck) return;
   if (!blob) { $('zfehler').textContent = 'Die Aufnahme ist in diesem Browser nicht mehr vorhanden.'; return; }
@@ -571,11 +825,13 @@ function verlauf() {
   const d = gezaehlt(), a = d[0], z = d.at(-1);
   elternseite(`<h2>${d.length > 1 ? `Von ${prozent(a)} % auf ${prozent(z)} % richtige SCH` : d.length ? `Ausgangswert: ${prozent(a)} % richtige SCH` : 'Verlauf'}</h2>
     ${d.length ? `<div id="kurve"></div><p id="punkt">Beim freien Erzählen, eine Messung pro Punkt. Einzelne Werte schwanken stark, erst mehrere zeigen eine Richtung.</p>` : '<p>Hier erscheint die Kurve, sobald eine Aufnahme gezählt ist.</p>'}
-    <div class="liste">${[...S.messungen].reverse().map(m => `<div><span><b>${datum(m.id, true)}</b><br>${m.richtig == null ? 'noch nicht gezählt' : `${m.richtig} von ${m.richtig+m.falsch} richtig, ${prozent(m)} %${m.richtig+m.falsch < WENIG ? ' (wenige SCH)' : ''}`}, ${m.dauer} s</span><button data-z="${m.id}">${m.richtig == null ? 'Zählen' : 'Neu zählen'}</button><button data-l="${m.id}">Löschen</button></div>`).join('')}</div>
+    <div class="liste">${[...S.messungen].reverse().map(m => `<div><span><b>${datum(m.id, true)}</b><br>${m.richtig == null ? 'noch nicht gezählt' : `${m.richtig} von ${m.richtig+m.falsch} richtig, ${prozent(m)} %${m.richtig+m.falsch < WENIG ? ' (wenige SCH)' : ''}`}, ${m.dauer} s${m.lage ? `<br>${lageText(m)}` : ''}</span><button data-z="${m.id}">${m.richtig == null ? 'Zählen' : 'Neu zählen'}</button><button data-l="${m.id}">Löschen</button></div>`).join('')}</div>
+    <div class="alltag"><h3>Wie war das SCH heute im Alltag?</h3><p>Etwa beim Abendessen 5 Minuten zuhören, ohne es anzukündigen.</p><div class="reihe links">${ALLTAG.map((n,w) => w ? `<button data-a="${w}" aria-pressed="${heute()?.wert === w}">${n}</button>` : '').join('')}</div>${S.alltag.length ? `<p>${S.alltag.slice(-10).reverse().map(x => `${datum(x.id)} ${ALLTAG[x.wert]}`).join(' · ')}</p>` : ''}</div>
     <div class="reihe"><button id="messen" class="ja">1 Minute erzählen</button>${d.length ? '<button id="kopie">Werte kopieren</button>' : ''}<button id="heim">Zum Spiel</button></div>`);
   kurve();
   klick('messen', erzaehlen); klick('heim', start);
-  if (d.length) klick('kopie', async () => { const t = ['Datum;richtig;gefehlt;Sekunden', ...d.map(m => `${new Date(m.id).toLocaleDateString('de-AT')};${m.richtig};${m.falsch};${m.dauer}`)].join('\n'); try { await navigator.clipboard.writeText(t); $('kopie').textContent = 'Kopiert'; } catch { $('punkt').textContent = t; } });
+  document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { const w = +b.dataset.a, h = heute(), da = h?.wert === w; S.alltag = S.alltag.filter(x => x !== h); if (!da) S.alltag.push({id:Date.now(), wert:w}); merken(); const oben = $('spiel').scrollTop; verlauf(); $('spiel').scrollTop = oben; }));
+  if (d.length) klick('kopie', async () => { const t = ['Datum;richtig;gefehlt;Sekunden;Anfang richtig;Anfang gefehlt;Mitte richtig;Mitte gefehlt;Ende richtig;Ende gefehlt', ...d.map(m => `${new Date(m.id).toLocaleDateString('de-AT')};${m.richtig};${m.falsch};${m.dauer};${(m.lage || [['',''],['',''],['','']]).flat().join(';')}`), ...(S.alltag.length ? ['', 'Datum;Alltag', ...S.alltag.map(x => `${new Date(x.id).toLocaleDateString('de-AT')};${ALLTAG[x.wert]}`)] : [])].join('\n'); try { await navigator.clipboard.writeText(t); $('kopie').textContent = 'Kopiert'; } catch { $('punkt').textContent = t; } });
   document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => zaehlen(+b.dataset.z)));
   document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', async () => {
     if (!b.dataset.sicher) { b.dataset.sicher = 1; b.textContent = 'Wirklich löschen?'; b.classList.add('rotknopf'); return; }
@@ -588,8 +844,9 @@ addEventListener('resize', kurve);
 function schrank(zurueck, sagt = 'Mein Kleiderschrank!<br>Was möchtest du anprobieren?', probe = '') {
   const hat = id => !KLEIDER[id].preis || S.besitz.includes(id), w = KLEIDER[probe];
   const an = {...S.an}; if (w) an[w.ort] = probe;
-  zeige(sagt, `<div class="kleider">${Object.entries(KLEIDER).map(([id,d]) => `<button data-k="${id}" class="${id === probe ? 'probe' : ''}" aria-pressed="${an[d.ort] === id}">${svg(d.hinten ? '-4 50 128 96' : AUSSCHNITT[d.ort], d.bild)}<span>${d.name}</span><span class="preis">${id === probe ? 'Vorschau' : an[d.ort] === id ? 'angezogen' : hat(id) ? 'gehört dir' : `${I.muenze}${d.preis}`}</span></button>`).join('')}</div>`, '',
-    `<div class="ankleide">${prinzessin(an)}<div class="reihe">${muenzen()}${w ? `<button class="kauf" id="kauf" ${S.muenzen < w.preis ? 'disabled' : ''}>Kaufen ${I.muenze}${w.preis}</button><button id="nein">Ausziehen</button>` : '<button class="ja" id="fertig">Fertig</button>'}</div></div>`);
+  const karte = ([id,d]) => `<button data-k="${id}" class="${id === probe ? 'probe' : ''}" aria-pressed="${an[d.ort] === id}">${svg(d.schnitt || AUSSCHNITT[d.ort], d.bild)}<span>${d.name}</span><span class="preis">${id === probe ? 'Vorschau' : an[d.ort] === id ? (o => o === 'begleiter' ? 'dabei' : o === 'platz' ? 'gewählt' : 'angezogen')(d.ort) : hat(id) ? 'gehört dir' : `${I.muenze}${d.preis}`}</span></button>`;
+  zeige(sagt, Object.entries(ORTE).map(([o,n]) => `<div class="fach"><h3>${n}</h3><div class="kleider">${Object.entries(KLEIDER).filter(([,d]) => d.ort === o).map(karte).join('')}</div></div>`).join(''), '',
+    `<div class="ankleide">${hintergrund(an)}${prinzessin(an)}<div class="reihe">${muenzen()}${w ? `<button class="kauf" id="kauf" ${S.muenzen < w.preis ? 'disabled' : ''}>Kaufen ${I.muenze}${w.preis}</button><button id="nein">Zurücklegen</button>` : '<button class="ja" id="fertig">Fertig</button>'}</div></div>`);
   document.querySelector('.katze').classList.add('fest');
   const neuZeigen = (t, pr) => { const oben = $('spiel').scrollTop; schrank(zurueck, t, pr); $('spiel').scrollTop = oben; };
   if (w) {
