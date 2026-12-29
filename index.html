@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Das verstummte Schloss</title>
+<meta name="description" content="Sprechspiel für Kinder, die den Laut SCH in Sätzen üben. Eine Katze führt mit kurzen Sätzen zum Selberlesen. Das Kind antwortet zu zwei Bildern mit einem Satz, hört sich an und malt danach graue Märchenbilder aus. Mit Münzen zieht es eine Prinzessin um. Eine 1-Minuten-Messung zeigt den Verlauf als Kurve. Ein Elternteil markiert nebenbei fehlende SCH.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff6e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schloss">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500;src:url(baloo2-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:700;src:url(baloo2-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2b2a4a;--paper:#fff6e6;--rot:#c8335f;--gelb:#ffc83d;--blau:#1f6f8b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:500 17px/1.4 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+#bild{overflow:hidden;background:#cfd2d6}
+#bild svg{width:100%;height:100%;display:block}
+#spiel{display:flex;flex-direction:column;padding:16px;gap:12px;overflow:auto}
+#kind{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,28px)}
+#eltern{font-size:14px;color:#6b6480}#eltern summary{cursor:pointer;padding:10px 0}
+.katze{display:flex;align-items:center;gap:14px;width:100%;max-width:620px}.katze svg{width:clamp(76px,15vh,130px);flex:none}
+#sagt{margin:0;flex:1;background:#fff;border-radius:24px;padding:14px 20px;font-size:clamp(19px,2.3vw,25px);line-height:1.25;position:relative}
+#sagt::before{content:'';position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:0;border-right:14px solid #fff}
+.tipp{margin:0;font-size:20px}
+.malen [data-f]{cursor:pointer}[data-f]:focus{outline:none}[data-f]:focus-visible{stroke:#1f6f8b;stroke-opacity:1;stroke-width:5}
+.palette{display:grid;grid-template-columns:repeat(5,clamp(48px,6.5vw,72px));gap:12px}.palette button{padding:0;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #2b2a4a40}.palette [aria-checked=true]{box-shadow:0 0 0 4px var(--paper),0 0 0 9px var(--ink)}
+.tropfen{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:42px}.tropfen svg{width:32px;height:40px}
+#eltern p{margin:0 0 6px;max-width:62ch}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;text-align:center;font-weight:700}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px;padding:8px 18px;background:#f3dfb8}
+button:focus-visible{outline:4px solid var(--blau);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.rund{width:clamp(96px,17vh,140px);height:clamp(96px,17vh,140px);border-radius:50%;padding:0;background:var(--rot);color:#fff;display:grid;place-items:center;box-shadow:0 7px 0 #8f1f41}
+.rund:active{transform:translateY(5px);box-shadow:0 2px 0 #8f1f41}
+.rund svg{width:52%;height:52%}
+.rund.blau{background:var(--blau);box-shadow:0 7px 0 #134b5f}
+.rund.an{animation:puls 1s infinite alternate}
+@keyframes puls{to{box-shadow:0 7px 0 #8f1f41,0 0 0 16px #c8335f40}}
+.satz{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,18px);width:100%}
+.satz .wer{width:24%;max-width:170px}
+.satz .was{width:29%;max-width:210px;background:#fff;border-radius:26px;padding:10px}
+.satz div svg{display:block;width:100%}
+.plus{width:clamp(22px,4vw,36px);flex:none}
+.wahl{display:flex;gap:16px;justify-content:center;width:100%}
+.wahl button{flex:1;max-width:220px;background:#fff;border-radius:22px;padding:12px;font-weight:700;box-shadow:0 5px 0 #e3d0a8}
+.wahl svg{display:block;width:100%;height:clamp(44px,9vh,72px);margin-bottom:4px}
+.woerter{display:flex;flex-wrap:wrap;gap:8px}
+.woerter button[aria-pressed=true]{background:var(--rot);color:#fff}
+.woerter .ok{background:var(--blau);color:#fff}
+.muenzen{display:flex;align-items:center;gap:8px;font-size:24px}.muenzen svg{width:38px}
+.reihe{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center}.ja{background:var(--blau);color:#fff;font-weight:700}
+.gross svg{display:block;height:min(30vh,250px)}
+.wer b,.was b{display:block;text-align:center;line-height:1.15;overflow-wrap:anywhere}.was b{font-size:clamp(13px,1.6vw,19px)}
+.kleider{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;width:100%}
+.kleider button{display:grid;justify-items:center;align-content:space-between;gap:2px;background:#fff;padding:10px 6px;font-size:15px;line-height:1.15}
+.kleider button>svg{width:100%;height:72px}.kleider [aria-pressed=true]{box-shadow:0 0 0 4px var(--blau)}
+.preis{display:flex;align-items:center;gap:5px;color:#6b6480;min-height:24px}.preis svg{width:20px}
+.ankleide{height:100%;background:#ffd9e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}#bild .ankleide>svg{flex:1;max-height:620px;min-height:0}#bild .muenzen svg{width:38px;height:38px}
+.fest{position:sticky;top:-16px;z-index:1;background:var(--paper);padding:12px 0}
+.links{justify-content:flex-start}h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.seite{width:100%;max-width:640px;display:grid;gap:14px}.seite p{margin:0}
+.zaehler{display:grid;grid-template-columns:1fr 1fr;gap:14px}.zaehler button{min-height:130px;font-size:19px;font-weight:700;background:var(--blau);color:#fff}.zaehler #weg{background:var(--rot)}.zaehler b{display:block;font-size:48px;line-height:1}
+#langsam[aria-pressed=true]{background:var(--ink);color:#fff}.rotknopf{background:var(--rot);color:#fff}
+#kurve{background:#fff;border-radius:18px;height:220px;touch-action:pan-y}#kurve text{font-size:13px;fill:#6b6480}#kurve .wert{font-size:16px;font-weight:700;fill:var(--ink)}
+.liste>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e3d0a8}.liste span{flex:1 1 190px}
+.zeit{width:min(100%,320px);height:10px;border-radius:5px;background:#f3dfb8;overflow:hidden}.zeit i{display:block;height:100%;background:var(--gelb);animation:fuell 60s linear both}@keyframes fuell{from{width:0}to{width:100%}}
+.probe{outline:4px dashed var(--rot);outline-offset:1px}.kleider .probe[aria-pressed=true]{box-shadow:none}
+.kauf{display:flex;align-items:center;gap:6px;background:var(--rot);color:#fff;font-weight:700}#bild .kauf svg{width:24px;height:24px}
+label{display:block;margin-top:8px}input{font:inherit;font-size:16px;color:var(--ink);width:100%;max-width:480px;min-height:44px;border:2px solid #d9c6a3;border-radius:12px;padding:6px 12px;background:#fff;-webkit-user-select:text;user-select:text}
+.fehler{color:#9c1c3f}
+@media(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:36% minmax(0,1fr)}#kind{gap:10px}.gross svg{height:17vh}.palette{gap:9px}.rund{width:88px;height:88px}}
+@media(max-height:480px){.rund{width:76px;height:76px}#kind{gap:8px}.satz .wer{max-width:84px}.satz .was{max-width:104px;border-radius:16px}#eltern{min-height:0}h1{font-size:28px}.katze svg{width:56px}#sagt{font-size:16px;padding:8px 14px}.palette{gap:8px;grid-template-columns:repeat(10,minmax(0,1fr));width:100%}}
+@media(prefers-reduced-motion:reduce){.rund.an{animation:none;outline:8px solid #c8335f40}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bild"></div>
+  <main id="spiel"><section id="kind"></section><aside id="eltern" aria-label="Für Eltern"></aside></main>
+</div>
+<script>
+{
+// ---------- Inhalt: Wörter (4. Fall) und Satzmuster ----------
+const WOERTER = Object.fromEntries(`schatz einen Schatz|schaf ein Schaf|schiff ein Schiff|schere eine Schere|schokolade eine Schokolade|schuh einen Schuh|schal einen Schal|schuessel eine Schüssel|schachtel eine Schachtel|schaufel eine Schaufel|tasche eine Tasche|flasche eine Flasche|muschel eine Muschel|dusche eine Dusche|kirsche eine Kirsche|fisch einen Fisch|tisch einen Tisch|frosch einen Frosch|busch einen Busch|hirsch einen Hirsch|schloss ein Schloss|schluessel einen Schlüssel|schlange eine Schlange|schmetterling einen Schmetterling|schnecke eine Schnecke|schneemann einen Schneemann|schwein ein Schwein|schwan einen Schwan|schwert ein Schwert|schrank einen Schrank|stern einen Stern|stein einen Stein|stiefel einen Stiefel|stuhl einen Stuhl|zauberstab einen Zauberstab|spiegel einen Spiegel|spinne eine Spinne|gespenst ein Gespenst|strumpf einen Strumpf|specht einen Specht`
+  .split('|').map(z => { const [k,art,wort] = z.split(' '); return [k,{art,wort}]; }));
+// Jedes Muster ergibt 3 SCH: Verb + 2 Bilder. Die Katze stellt nur die Frage, der Satz steht nirgends.
+const MUSTER = [
+  {verb:'wünscht',   prinzessin:true, frage:() => 'Was wünscht sich die Prinzessin?'},
+  {verb:'schenkt',   zwei:true, frage:(a,b) => `Was schenkt ${a}?<br>${b} ist schon gespannt!`},
+  {verb:'schnappt',  frage:a => `Hui, ${a} flitzt vorbei!<br>Was schnappt sich ${a}?`},
+  {verb:'versteckt', ort:'schloss', frage:a => `Was versteckt ${a}?<br>Und wo?`},
+  {verb:'schiebt',   ort:'schrank', frage:a => `Was schiebt ${a}?<br>Und wohin?`},
+  {verb:'tauscht',   tausch:true, frage:a => `Was tauscht ${a}?<br>Und wogegen?`},
+  {verb:'schleppt',  frage:a => `Puh, ist das schwer!<br>Was schleppt ${a} nach Hause?`},
+  {verb:'bestellt',  frage:a => `Der Zauberladen hat offen!<br>Was bestellt ${a}?`},
+];
+const SAETZE = 6, TROPFEN = 3;    // 6 x 3 = 18 Flächen pro Bild
+const MAX_SEK = 20;
+
+// ---------- Bilder ----------
+const svg = (vb, inhalt) => `<svg viewBox="${vb}" aria-hidden="true">${inhalt}</svg>`;
+const BILD = {
+  schiff: `<path d="M57 12h6v62h-6z" fill="#7a4a2b"/><path d="M66 18q34 20 34 50H66z" fill="#fff3d6" stroke="#d8b77c" stroke-width="2"/><path d="M54 26v42H24q6-26 30-42z" fill="#e9516f"/><path d="M12 74h96q-6 28-24 28H36Q18 102 12 74z" fill="#a8622f"/><path d="M12 74h96l-3 9H15z" fill="#c98046"/><circle cx="42" cy="91" r="4" fill="#ffe29a"/><circle cx="60" cy="91" r="4" fill="#ffe29a"/><circle cx="78" cy="91" r="4" fill="#ffe29a"/><path d="M4 104q14-10 28 0t28 0 28 0 28 0v10H4z" fill="#3fa5c9"/>`,
+  fisch: `<path d="M84 60l28-24q-7 24 0 48z" fill="#f0731f"/><path d="M42 38q16-22 32-4z" fill="#f0731f"/><ellipse cx="52" cy="60" rx="44" ry="28" fill="#ff9a3d"/><path d="M12 70q36 26 78-4-12 22-38 22-28 0-40-18z" fill="#e87c22"/><path d="M36 36q12 24 0 48" fill="none" stroke="#fff3d6" stroke-width="6"/><path d="M54 62q16-10 20 4-10 8-20-4z" fill="#f0731f"/><circle cx="24" cy="54" r="7" fill="#fff"/><circle cx="23" cy="55" r="3.6" fill="#2b2a4a"/><path d="M10 68q6 4 11 1" fill="none" stroke="#2b2a4a" stroke-width="2.5" stroke-linecap="round"/>`,
+  schlange: `<path d="M106 100c-22 10-44 6-46-8s34-10 34-26-42-14-58-8-24-6-14-22" fill="none" stroke="#3f8f3a" stroke-width="17" stroke-linecap="round"/><path d="M106 100c-22 10-44 6-46-8s34-10 34-26-42-14-58-8-24-6-14-22" fill="none" stroke="#b9dd5a" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/><path d="M40 26l12-3m-12 3l12 5" stroke="#d6294f" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="27" rx="17" ry="14" fill="#4aa544"/><circle cx="27" cy="21" r="5" fill="#fff"/><circle cx="28.500" cy="21" r="2.500" fill="#2b2a4a"/><path d="M26 33q7 3 13-2" stroke="#23571f" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+  stern: `<path d="M60 8l15 33 36 4-27 24 8 36-32-18-32 18 8-36L9 45l36-4z" fill="#ffc83d" stroke="#e79d12" stroke-width="4" stroke-linejoin="round"/><path d="M60 20l10 27 24 3-34 14z" fill="#ffe48f"/>`,
+  schneemann: `<ellipse cx="60" cy="110" rx="42" ry="6" fill="#bcd7e3"/><circle cx="60" cy="84" r="27" fill="#eef7fb" stroke="#a9c9d8" stroke-width="2.500"/><path d="M34 74L12 58m6 4l-2-10M86 74l22-16m-6 4l2-10" stroke="#7a4a2b" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="44" r="19" fill="#eef7fb" stroke="#a9c9d8" stroke-width="2.500"/><path d="M42 56q18 12 36 0v8q-18 11-36 0z" fill="#d6294f"/><path d="M70 62h9v20h-9z" fill="#b51f41"/><path d="M38 24h44v6H38zM46 4h28v22H46z" fill="#2b2a4a"/><path d="M46 18h28v6H46z" fill="#d6294f"/><circle cx="53" cy="41" r="2.800" fill="#2b2a4a"/><circle cx="67" cy="41" r="2.800" fill="#2b2a4a"/><path d="M59 45l18 5-18 3z" fill="#f0731f"/><circle cx="60" cy="80" r="3" fill="#2b2a4a"/><circle cx="60" cy="93" r="3" fill="#2b2a4a"/>`,
+};
+const KATZE = svg('0 0 140 140', `<path d="M104 118q34-6 24-44" stroke="#d9772b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M36 132q-4-50 34-50t34 50z" fill="#ee9342"/><path d="M54 132q-2-32 16-32t16 32z" fill="#ffe9cf"/><path d="M32 52L30 12l28 18zM108 52l2-40-28 18z" fill="#ee9342"/><path d="M37 34l-1-12 12 8zM103 34l1-12-12 8z" fill="#f7b6a8"/><ellipse cx="70" cy="58" rx="42" ry="34" fill="#ee9342"/><path d="M62 25h5v15h-5zM73 25h5v15h-5z" fill="#c9651f"/><ellipse cx="70" cy="72" rx="20" ry="14" fill="#ffe9cf"/><circle cx="52" cy="54" r="6" fill="#2b2a4a"/><circle cx="88" cy="54" r="6" fill="#2b2a4a"/><circle cx="54" cy="52" r="2" fill="#fff"/><circle cx="90" cy="52" r="2" fill="#fff"/><path d="M65 64h10l-5 6z" fill="#c8335f"/><ellipse cx="70" cy="77" rx="4.500" ry="5.500" fill="#8f1f41"/><path d="M44 70l-26-4m26 10l-25 5m77-11l26-4m-26 10l25 5" stroke="#8a4a1b" stroke-width="2"/>`);
+const I = {
+  mikro: svg('0 0 24 24','<rect x="8.500" y="2" width="7" height="13" rx="3.500" fill="#fff"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>'),
+  stopp: svg('0 0 24 24','<rect x="5" y="5" width="14" height="14" rx="2.500" fill="#fff"/>'),
+  play: svg('0 0 24 24','<path d="M7 4l14 8-14 8z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'),
+  weiter: svg('0 0 24 24','<path d="M4 12h15m-6-7l7 7-7 7" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  plus: '<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="#2b2a4a" stroke-width="5" stroke-linecap="round"/></svg>',
+  pfeil: '<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7l7 7-7 7" stroke="#2b2a4a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  tausch: '<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-5-5l5 5-5 5M21 17H4m5-5l-5 5 5 5" stroke="#2b2a4a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  muenze: svg('0 0 40 40','<circle cx="20" cy="20" r="18" fill="#e79d12"/><circle cx="20" cy="19" r="15" fill="#ffd23f"/><path d="M20 9l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f0a92b"/>'),
+};
+// Drei SCH-Schilder, ein fehlendes ist gestrichelt
+const perlen = voll => svg('0 0 150 44', [0,1,2].map(i => i < voll
+  ? `<rect x="${2+i*50}" y="6" width="46" height="32" rx="16" fill="#1f6f8b"/><text x="${25+i*50}" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">SCH</text>`
+  : `<rect x="${3+i*50}" y="7" width="44" height="30" rx="15" fill="none" stroke="#8c8494" stroke-width="2.500" stroke-dasharray="5 5"/>`).join(''));
+const p = (d,f,x='') => `<path d="${d}" fill="${f}" ${x}/>`, li = (d,f,w=4) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, k = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, el = (x,y,a,b,f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`, auge = (x,y,r=3) => k(x,y,r,'#2b2a4a');
+Object.assign(BILD, {
+  schatz: p('M16 54q0-30 22-30h44q22 0 22 30z','#a8622f')+el(60,56,40,14,'#ffc83d')+[34,48,62,76,88].map((x,i)=>k(x,50-(i%2)*6,8,'#ffd65c')+k(x,50-(i%2)*6,4.500,'#f0a92b')).join('')+p('M14 58h92v42H14z','#96562a')+p('M14 58h92v9H14z','#c98046')+p('M28 58h8v42h-8zM84 58h8v42h-8z','#ffc83d')+p('M51 62h18v20H51z','#ffc83d')+k(60,70,3.500,'#2b2a4a'),
+  schaf: li('M42 84v22M54 86v20M74 86v20M86 84v22','#3d3a4f',6)+[[40,60],[52,46],[70,44],[86,54],[90,70],[76,80],[58,82],[42,76],[64,64]].map(([x,y])=>k(x,y,17,'#f3efe6')).join('')+li('M56 58q6-6 12 0M70 70q6-6 12 0M52 74q6-6 10 0','#d5cdbd',3)+el(26,56,15,18,'#4a465e')+p('M38 44l12-3-6 13z','#4a465e')+k(20,53,3.500,'#fff')+k(31,53,3.500,'#fff')+auge(20,54,1.800)+auge(31,54,1.800)+p('M12 42q14-16 28 0-14 6-28 0z','#f3efe6'),
+  schere: p('M56 66L82 8q8 10 2 24L66 70z','#b9c4cf')+p('M64 66L38 8q-8 10-2 24l18 38z','#dbe3ea')+'<g fill="none" stroke="#e0394f" stroke-width="9"><ellipse cx="38" cy="90" rx="14" ry="18" transform="rotate(28 38 90)"/><ellipse cx="82" cy="90" rx="14" ry="18" transform="rotate(-28 82 90)"/></g>'+k(60,64,4.500,'#6b7683'),
+  schokolade: p('M26 10h68v66H26z','#6b3a1e')+[0,1,2].flatMap(r=>[0,1,2].map(c=>p(`M${30+c*21} ${14+r*20}h18v17h-18z`,'#8a4f2a')+p(`M${30+c*21} ${14+r*20}h18v4h-18z`,'#a4663c'))).join('')+p('M20 62l10 6 10-7 10 7 10-7 10 7 10-7 10 7 10-6v50H20z','#e0394f')+p('M20 82h80v14H20z','#ffd23f')+p('M20 62l10 6v44H20z','#b92740'),
+  schuh: p('M14 48q12 8 26 2l10-12q18 28 48 32 14 4 12 22H14z','#3d7fe0')+p('M12 88h98q2 12-8 12H18q-8 0-6-12z','#f4f6fa')+p('M84 68q24 2 26 20H88q-8-10-4-20z','#fff')+li('M50 52l12-8M59 61l11-9M69 68l10-9','#fff',4)+p('M14 48q12 8 26 2v12q-14 4-26-2z','#2a5cab'),
+  schal: p('M22 26q38-20 76 0v24q-38 20-76 0z','#e0394f')+p('M34 46h26v62H34z','#e0394f')+p('M62 48h24v44H62z','#b92740')+[62,82].map(y=>p(`M34 ${y}h26v9H34z`,'#ffd23f')).join('')+p('M62 70h24v9H62z','#ffd23f')+li('M37 108v8M47 108v8M57 108v8M65 92v8M74 92v8M83 92v8','#e0394f',3)+p('M46 19h9v38l-9-2zM70 18h9v37l-9 3z','#ffd23f'),
+  schuessel: el(60,46,48,14,'#2a6f8f')+el(60,47,40,9,'#e8f3f7')+p('M12 46q2 50 34 56h28q32-6 34-56-48 22-96 0z','#3d9dc4')+li('M24 72q36 16 72 0','#ffd23f',5)+p('M44 100h32v8H44z','#2a6f8f'),
+  schachtel: p('M14 50l46 16v46L14 94z','#d9a05c')+p('M106 50L60 66v46l46-18z','#bf8443')+p('M60 34l46 16-46 16-46-16z','#8d5c2a')+p('M14 50L2 34l46-14 12 14zM106 50l12-16-46-14-12 14z','#edbd7e')+p('M14 50l46 16-10 16L4 66zM106 50L60 66l10 16 46-16z','#e6b070'),
+  schaufel: li('M60 16v54','#a8622f',9)+li('M46 13h28','#e0394f',10)+p('M36 58q24-10 48 0v24q0 22-24 32-24-10-24-32z','#8d9aa8')+p('M60 55q14 0 24 3v24q0 22-24 32z','#6f7c8a')+li('M60 66v28','#c3ccd6',4),
+  tasche: li('M40 48V32q0-20 20-20t20 20v16','#7a2b57',8)+p('M20 44h80l8 60H12z','#d1589a')+p('M20 44h80l4 28q-44 22-88 0z','#b0417c')+p('M51 68h18v18H51z','#ffd23f')+k(60,77,3.500,'#7a2b57'),
+  flasche: p('M50 8h20v12H50z','#e0394f')+p('M52 20h16v16q18 8 18 26v42q0 8-8 8H42q-8 0-8-8V62q0-18 18-26z','#a9dbe8')+p('M34 62h52v42q0 8-8 8H42q-8 0-8-8z','#4fb3e0')+p('M34 72h52v22H34z','#fff')+p('M60 74q8 9 0 17-8-8 0-17z','#4fb3e0')+li('M43 58v8','#fff',4),
+  muschel: p('M60 104Q4 84 12 46 22 16 60 14q38 2 48 32 8 38-48 58z','#ffb3a0')+li('M60 100L26 34M60 100L44 22M60 100V18M60 100l16-78M60 100l34-66','#e87d6b',4)+p('M42 96h36l-6 14H48z','#e87d6b')+li('M14 56q46-24 92 0','#ffd3c7',4),
+  dusche: li('M22 112V24q0-14 18-14h20q14 0 14 16','#8d9aa8',7)+p('M46 40q4-16 28-16t28 16z','#6f7c8a')+p('M44 40h60v7H44z','#b9c4cf')+[[50,58],[62,56],[74,58],[86,56],[98,58],[54,76],[68,74],[82,76],[94,74],[50,94],[64,92],[78,94],[92,92]].map(([x,y])=>p(`M${x} ${y}q7 9 0 14-7-5 0-14z`,'#3d9de0')).join('')+k(22,70,8,'#e0394f'),
+  kirsche: li('M38 78Q44 38 74 14M84 82Q86 44 74 14','#5a8f3a',5)+p('M74 14q22-10 38 8-22 12-38-8z','#5bb04f')+k(36,88,21,'#d6213f')+k(84,92,20,'#b91836')+li('M26 82q2-8 9-9M75 87q2-8 8-9','#ff8c9c',4),
+  tisch: p('M22 50h9v58h-9zM89 50h9v58h-9z','#7a4a2b')+p('M38 50h7v44h-7zM75 50h7v44h-7z','#5f371d')+p('M18 34h84l12 16H6z','#c98046')+p('M6 50h108v9H6z','#a8622f'),
+  frosch: el(60,82,40,26,'#5bb04f')+el(60,90,24,16,'#cdeaa0')+el(24,98,18,10,'#418a38')+el(96,98,18,10,'#418a38')+el(60,52,38,24,'#6cc45f')+k(38,30,14,'#6cc45f')+k(82,30,14,'#6cc45f')+k(38,29,9,'#fff')+k(82,29,9,'#fff')+auge(39,30,5)+auge(81,30,5)+li('M36 56q24 18 48 0','#2d6627',4),
+  busch: p('M52 84h7v26h-7zM62 84h7v26h-7z','#7a4a2b')+[[30,72,20],[90,72,20],[44,50,22],[76,50,22],[60,36,20],[60,72,26]].map(([x,y,r],i)=>k(x,y,r,i%2?'#4c9c43':'#5bb04f')).join('')+[[34,66],[54,44],[78,58],[60,76],[92,76],[70,32]].map(([x,y])=>k(x,y,4.500,'#e0394f')).join(''),
+  hirsch: li('M44 40L30 8M36 24L18 18M40 32L22 34M76 40L90 8M84 24l18-6M80 32l18 2','#7a4a2b',6)+p('M40 48L16 42q4 16 26 16zM80 48l24-6q-4 16-26 16z','#a8622f')+p('M38 46q22-16 44 0 2 34-10 54H48Q36 80 38 46z','#c98046')+el(60,92,15,16,'#f3dcc0')+el(60,84,8,6,'#2b2a4a')+auge(48,62,4)+auge(72,62,4)+li('M53 98q7 5 14 0','#7a4a2b',3),
+  schloss: p('M28 60h64v48H28z','#f3d2b3')+p('M14 46h22v62H14zM84 46h22v62H84z','#f9dcc0')+p('M10 46l15-30 15 30zM80 46l15-30 15 30z','#c8335f')+p('M46 44h28v24H46z','#f9dcc0')+p('M42 44l18-34 18 34z','#c8335f')+p('M50 108V90a10 10 0 0120 0v18z','#7a4a2b')+p('M21 58h8v12h-8zM91 58h8v12h-8zM56 50h8v10h-8z','#1f6f8b')+li('M60 10V2','#2b2a4a',2)+p('M60 2l12 4-12 4z','#ffc83d'),
+  schluessel: '<g transform="rotate(-38 60 60)"><circle cx="28" cy="60" r="17" fill="none" stroke="#ffc83d" stroke-width="11"/><path d="M45 55h66v10H45zM88 65h9v16h-9zM102 65h9v12h-9z" fill="#ffc83d"/><path d="M45 61h66v4H45z" fill="#e79d12"/></g>',
+  schmetterling: p('M56 56Q40 8 14 20 2 48 54 62zM64 56Q80 8 106 20q12 28-40 42z','#9159cf')+p('M54 62Q14 64 22 96q24 14 36-26zM66 62q40 2 32 34-24 14-36-26z','#ff8fc0')+k(28,34,7,'#ffd23f')+k(92,34,7,'#ffd23f')+k(36,86,6,'#fff')+k(84,86,6,'#fff')+el(60,64,5.500,26,'#2b2a4a')+li('M58 40q-4-16-14-18M62 40q4-16 14-18','#2b2a4a',3),
+  schnecke: p('M8 104q-2-12 10-14L14 54q14-10 20 2l4 32h60q16 4 16 16z','#f0c58c')+k(70,64,32,'#c8335f')+'<path d="M70 64a7 7 0 017 7 14 14 0 01-27-5 21 21 0 0141-4 26 26 0 01-6 20" fill="none" stroke="#ffd3df" stroke-width="5" stroke-linecap="round"/>'+li('M18 54L10 34M30 52l4-20','#f0c58c',4)+k(10,33,4.500,'#2b2a4a')+k(34,31,4.500,'#2b2a4a')+li('M12 74q5 5 11 2','#8f5d25',3),
+  schwein: li('M100 62q14-2 8-12t-8 2','#e87d9b',4)+p('M36 92h12v16H36zM78 92h12v16H78z','#e87d9b')+el(66,68,40,31,'#ffa9bf')+p('M24 40l-2-20 20 10zM62 34l10-14 4 20z','#e87d9b')+k(44,56,27,'#ffb9cb')+el(38,64,13,10,'#e87d9b')+k(33,64,2.800,'#8f2f4d')+k(43,64,2.800,'#8f2f4d')+auge(32,48,3.500)+auge(54,48,3.500),
+  schwan: k(60,58,56,'#bfe3f5')+p('M4 100q14-8 28 0t28 0 28 0 28 0v14H4z','#4fb3e0')+li('M36 84Q22 60 34 44t0-24','#fff',15)+p('M28 74q-2 28 30 28 44 0 54-44-20 10-34 6-24-6-50 10z','#fff')+p('M52 78q26-16 50-12-10 24-34 26-14 0-16-14z','#dbe6ee')+k(32,20,11,'#fff')+p('M24 14L4 26l20 2z','#ff8f33')+auge(32,18,2.800)+li('M36 88Q22 62 34 45','#dbe6ee',2),
+  schwert: '<g transform="rotate(35 60 60)"><path d="M52 78V16l8-14 8 14v62z" fill="#dbe3ea"/><path d="M60 2l8 14v62h-8z" fill="#aab6c2"/><path d="M36 76h48v10H36z" fill="#ffc83d"/><path d="M55 86h10v22H55z" fill="#7a4a2b"/><circle cx="60" cy="111" r="7" fill="#e0394f"/></g>',
+  schrank: p('M24 104h10v10H24zM86 104h10v10H86z','#5f371d')+p('M18 8h84v98H18z','#a8622f')+p('M12 6h96v9H12z','#7a4a2b')+p('M24 20h33v80H24zM63 20h33v80H63z','#c98046')+p('M30 27h21v28H30zM69 27h21v28H69zM30 63h21v30H30zM69 63h21v30H69z','#b56f38')+k(52,60,3.500,'#ffd23f')+k(68,60,3.500,'#ffd23f'),
+  stein: p('M10 92Q8 60 34 42q30-20 56 4 22 20 20 46-4 12-20 12H26q-14 0-16-12z','#98a1ab')+p('M34 42q30-20 56 4-14 8-30 6T34 42z','#c0c8d0')+p('M110 92q-4 12-20 12H26q-14 0-16-12 40 8 100 0z','#737d88')+li('M44 66l10 8-4 10M80 64l-6 10','#737d88',3),
+  stiefel: p('M36 10h38v54q30 4 32 32H36z','#ffd23f')+p('M36 10h38v13H36z','#e79d12')+p('M32 94h76v12H32z','#b87a0c')+li('M46 32v44','#fff0b3',5),
+  stuhl: p('M30 8h10v104H30zM74 58h9v54h-9z','#a8622f')+p('M40 14h30v9H40zM40 31h30v9H40z','#c98046')+p('M66 8h9v52h-9z','#a8622f')+p('M28 58h62v11H28z','#e0394f')+p('M50 69h7v34h-7z','#7a4a2b'),
+  zauberstab: li('M22 104L70 46','#5b3a8c',10)+li('M22 104l8-10','#fff',10)+'<path d="M80 6l9 19 21 2-15 15 4 21-19-10-19 10 4-21-15-15 21-2z" fill="#ffc83d" stroke="#e79d12" stroke-width="3" stroke-linejoin="round"/>'+[[36,34],[104,78],[60,92]].map(([x,y])=>p(`M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3z`,'#ff8fc0')).join(''),
+  spiegel: p('M54 82h12v32H54z','#e79d12')+el(60,46,38,42,'#ffc83d')+el(60,46,30,34,'#c4e7f2')+p('M40 58L66 18l10 5-28 45z','#fff',' opacity=".75"')+k(60,4,5,'#e0394f'),
+  spinne: li('M60 0v34','#8d9aa8',2.500)+li('M42 58L20 40 10 54M40 68L14 64 6 82M42 78L20 86l-4 20M78 58l22-18 10 14M80 68l26-4 8 18M78 78l22 8 4 20','#2b2a4a',5)+k(60,70,26,'#4a3b6b')+k(60,44,15,'#5d4c85')+k(54,42,5.500,'#fff')+k(66,42,5.500,'#fff')+auge(55,43,2.500)+auge(65,43,2.500)+li('M55 52q5 4 10 0','#fff',2.500)+p('M60 60l8 10-8 12-8-12z','#e0394f'),
+  gespenst: p('M22 104V54q2-42 38-42t38 42v50l-13-10-12 12-13-12-13 12-12-12z','#f4f6ff','stroke="#aab2d9" stroke-width="3" stroke-linejoin="round"')+el(47,50,6,9,'#2b2a4a')+el(73,50,6,9,'#2b2a4a')+el(60,72,7,10,'#2b2a4a')+el(36,64,6,4,'#ffc2d4')+el(84,64,6,4,'#ffc2d4'),
+  strumpf: p('M38 8h36v52q0 8 8 14l20 14q10 10 2 20-10 10-26 2L44 88q-6-6-6-16z','#5bb04f')+p('M36 6h40v14H36z','#fff','stroke="#cfd6dc" stroke-width="2"')+p('M38 30h36v9H38zM38 50h36v9H38z','#ffd23f')+p('M102 88q10 10 2 20-10 10-26 2 2-18 24-22z','#e0394f'),
+  specht: k(52,58,50,'#cdeaa0')+p('M88 0h22v120H88z','#96603a')+li('M96 14v22M103 50v26M95 84v22','#75431f',3)+p('M56 40q24 6 24 40l-10 32-12-20q-24-20-14-46z','#2b2a4a')+p('M50 52q18 6 14 38-24-12-14-38z','#fff')+k(54,34,17,'#fff')+p('M36 30q4-24 32-18 8 6 6 22-14-10-38-4z','#e0394f')+p('M68 30l22 5-22 6z','#8d9aa8')+auge(58,33,3)+li('M72 84l16-4M70 92l18 2','#ff8f33',3.500),
+});
+
+// ---------- Figuren ----------
+const HAAR = ['#7a4326','#3a2c28','#c98a3a','#a9a4a0','#b5502b','#e0b860'], HEMD = ['#e0394f','#3d7fe0','#5bb04f','#9159cf','#ff8f33','#2bb3ad'];
+const mensch = i => svg('0 0 120 130', p('M12 130q4-42 48-42t48 42z',HEMD[i%6])+p('M50 74h20v18q-10 8-20 0z','#eebf99')+(i%2 ? '' : p('M28 46q0-34 32-34t32 34v36H28z',HAAR[i%6]))+k(60,52,29,'#f9d2b0')+p('M30 50q-2-38 30-38t30 38q-8-18-24-20-16 14-36 20z',HAAR[i%6])+auge(49,54,3.500)+auge(71,54,3.500)+li('M50 66q10 8 20 0','#c8335f',3.500));
+const FELL = [['#ee9342','#c9651f'],['#8d929c','#62666f'],['#4a465e','#2b2a4a'],['#d9b48a','#a87f50']];
+const tier = i => KATZE.replaceAll('#ee9342',FELL[i%4][0]).replaceAll('#c9651f',FELL[i%4][1]).replaceAll('#d9772b',FELL[i%4][1]);
+
+// ---------- Kleiderschrank: alles in den Koordinaten der Prinzessin (120 x 180) ----------
+const rock = (f,s,muster='') => p('M60 78q-16 0-20 16L16 160q44 14 88 0L80 94q-4-16-20-16z',f)+p('M66 79q9 3 12 11l26 70q-18 6-34 7 8-46-4-88z',s)+muster;
+const st = (x,y,r,f) => p(`M${x} ${y-r}l${r*.3} ${r*.7} ${r*.7} ${r*.3} -${r*.7} ${r*.3} -${r*.3} ${r*.7} -${r*.3} -${r*.7} -${r*.7} -${r*.3} ${r*.7} -${r*.3}z`,f);
+const KLEIDER = {
+  blau:     {ort:'kleid', name:'Blaues Kleid', preis:0, bild:rock('#1f6f8b','#175a72')},
+  streifen: {ort:'kleid', name:'Streifenkleid', preis:5, bild:rock('#ff8fc0','#e8709f',li('M35 110q25 8 50 0M29 126q31 10 62 0M23 143q37 12 74 0','#fff',6))},
+  sterne:   {ort:'kleid', name:'Sternenkleid', preis:6, bild:rock('#3b2f7a','#2b215e',[[48,100,7],[70,108,6],[38,130,8],[62,134,9],[86,134,7],[30,154,6],[52,158,6],[76,156,8]].map(([x,y,r])=>st(x,y,r,'#ffd23f')).join(''))},
+  schuppen: {ort:'kleid', name:'Schuppenkleid', preis:8, bild:rock('#2bb3ad','#1f918c',[[106,42,3],[120,37,4],[134,32,5],[148,27,6]].map(([y,x,n])=>Array.from({length:n},(_,i)=>li(`M${x+i*12} ${y}q6 9 12 0`,'#b6f2e4',2.500)).join('')).join(''))},
+  krone:    {ort:'kopf', name:'Krone', preis:0, bild:p('M42 24l-2-18 11 9 9-13 9 13 11-9-2 18q-18-7-36 0z','#ffc83d')},
+  schleife: {ort:'kopf', name:'Schleife', preis:4, bild:p('M60 20L38 8q-6 12 0 24zM60 20l22-12q6 12 0 24z','#e0394f')+k(60,20,6,'#b92740')},
+  spitzhut: {ort:'kopf', name:'Spitzhut', preis:6, bild:p('M40 28L64-10l16 38z','#5b3a8c')+el(60,29,32,6,'#472b70')+p('M41 20h36l3 8H39z','#ffd23f')+st(62,8,7,'#ffd23f')},
+  schlapphut:{ort:'kopf', name:'Schlapphut', preis:5, bild:p('M40 28q0-24 20-24t20 24z','#f0c35c')+el(60,29,38,8,'#e2ae3f')+p('M40 19q20-6 40 0v8q-20-6-40 0z','#5bb04f')+k(76,21,6,'#ff8fc0')+k(76,21,2.500,'#fff')},
+  stab:     {ort:'hand', name:'Zauberstab', preis:0, bild:li('M98 78l6-34','#7a4a2b')+p('M105 26l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z','#ffc83d')},
+  schwert:  {ort:'hand', name:'Schwert', preis:5, bild:p('M94 70l6-44 4-8 3 9-5 44z','#c9d3dd')+li('M88 68l20 3','#ffc83d',5)+li('M97 72l-2 11','#7a4a2b',5)},
+  schirm:   {ort:'hand', name:'Schirm', preis:5, bild:li('M98 82l5-52','#7a4a2b',3)+p('M80 36q4-24 26-24 16 4 14 30-6-6-10 0-4-7-10-1-5-7-10-2-5-6-10-3z','#ff8f33')+p('M100 13h6q12 14 4 29-4-7-10-1 4-14 0-28z','#ffd23f')},
+  strauss:  {ort:'hand', name:'Blumenstrauß', preis:4, bild:li('M98 80l-6-24M98 80l2-28M98 80l10-22','#5bb04f',3)+k(91,54,7,'#ff8fc0')+k(101,48,7,'#ffd23f')+k(110,56,7,'#9159cf')+k(91,54,2.500,'#fff')+k(101,48,2.500,'#fff')+k(110,56,2.500,'#fff')+p('M91 74h14l-5 14h-4z','#e0394f')},
+  schuhe:   {ort:'schuhe', name:'Rote Schuhe', preis:3, bild:p('M38 160h18v16H32q0-8 6-10zM66 160h18v6q6 2 6 10H66z','#e0394f')},
+  stiefel:  {ort:'schuhe', name:'Stiefel', preis:4, bild:p('M36 150h18v27H28q0-9 8-11zM66 150h18v16q8 2 8 11H66z','#ffd23f')+li('M28 177h26M66 177h26','#b87a0c',4)},
+  schal:    {ort:'extra', name:'Schal', preis:3, bild:p('M42 72q18 10 36 0v10q-18 10-36 0z','#e0394f')+p('M66 80h11v32H66z','#b92740')+p('M66 96h11v6H66z','#ffd23f')},
+  tasche:   {ort:'extra', name:'Tasche', preis:4, bild:li('M72 82L44 118','#7a2b57',3)+p('M32 114h22l3 20H29z','#d1589a')+p('M32 114h22l1 8q-12 6-24 0z','#b0417c')+k(43,122,2.500,'#ffd23f')},
+  fluegel:  {ort:'extra', hinten:true, name:'Schmetterlings-Flügel', preis:10, bild:p('M56 96Q30 44 4 62q-10 34 48 44zM64 96q26-52 52-34 10 34-48 44z','#9159cf')+p('M54 102Q14 104 16 134q26 12 42-26zM66 102q40 2 38 32-26 12-42-26z','#ff8fc0')+k(18,74,6,'#ffd23f')+k(102,74,6,'#ffd23f')},
+};
+const AUSSCHNITT = {kleid:'8 74 104 100', kopf:'20 -12 80 50', hand:'76 8 48 82', schuhe:'22 146 76 34', extra:'22 66 66 72'};
+const GRUND = {kleid:'blau', kopf:'krone', hand:'stab', schuhe:'', extra:''};
+const prinzessin = (tracht = S.an) => {
+  const an = o => KLEIDER[tracht[o]]?.bild || '', ex = KLEIDER[tracht.extra];
+  return svg('0 -12 120 194', (ex?.hinten ? ex.bild : '')+p('M36 50q-8 44 4 58h40q12-14 4-58z','#7a4326')+(an('schuhe') || p('M42 160h14v16H38zM66 160h14l4 16H66z','#f6c9a5'))+an('kleid')
+    +li('M42 92q-14 14-14 30M78 92q14 4 20-18','#f6c9a5',8)+k(60,50,25,'#f9d2b0')+p('M34 48q2-28 26-28t26 28q-14-2-22-14-10 14-30 14z','#7a4326')
+    +auge(51,52)+auge(69,52)+li('M53 62q7 6 14 0','#c8335f',3)+an('kopf')+(ex && !ex.hinten ? ex.bild : '')+an('hand'));
+};
+// ---------- Ausmalbilder: je 18 Flächen. Z.farben[id] = gewählte Farbe, sonst grau ----------
+const FARBEN = {Rot:'#e0394f', Orange:'#ff8f33', Gelb:'#ffd23f', Grün:'#5bb04f', Türkis:'#2bb3ad', Blau:'#3d7fe0', Lila:'#9159cf', Rosa:'#ff8fc0', Braun:'#96603a', Weiß:'#ffffff'};
+const GRAU = ['#d3d6da','#e6e8ea','#b7bcc2','#f0f1f3','#a4a9b0','#dcdfe2'];
+const hoch = () => matchMedia('(orientation:portrait)').matches;
+const q = d => `<path d="${d}"/>`, s = d => `<path d="${d}" fill="#000" fill-opacity=".12" stroke="none"/>`, o = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const blick = (x,y,r=5) => `<g pointer-events="none">${k(x,y,r,'#fff')}${k(x,y+.5,r*.55,'#2b2a4a')}</g>`;
+const mund = d => `<g pointer-events="none">${li(d,'#2b2a4a',2.500)}</g>`;
+const SZENEN = [
+{ name:'Schloss', start:'Hilfe! Der Nebel hat unser SCH gestohlen. Jetzt ist das Schloss ganz grau.', fertig:'Das Schloss leuchtet wieder!', zeichne(g) {
+  const T = {L:[62,318,62,200,100], M:[168,250,64,130,96], R:[276,318,62,200,100]}, seite = {L:'Linker',M:'Mittlerer',R:'Rechter'};
+  const turm = t => { const [x,y,b,h,d] = T[t]; return g(seite[t]+' Turm',1, q(`M${x} ${y}h${b}v${h}h-${b}z`)+s(`M${x+b*.62} ${y}h${b*.38}v${h}h-${b*.38}z`)) + g('Dach '+seite[t],4, q(`M${x-10} ${y}L${x+b/2} ${y-d}L${x+b+10} ${y}z`)+s(`M${x+b/2} ${y-d}L${x+b+10} ${y}h-${b*.45}z`)); };
+  const je = fn => Object.values(T).map(([x,y,b,h,d]) => fn(x+b/2,y,d)).join('');
+  const blume = (x,y) => `<path d="M${x} ${y+8}v18" stroke="#2f7d3b" stroke-opacity="1" stroke-width="3"/>${[0,72,144,216,288].map(w => o((x+7*Math.sin(w*Math.PI/180)).toFixed(1),(y-7*Math.cos(w*Math.PI/180)).toFixed(1),6)).join('')}<circle cx="${x}" cy="${y}" r="4.500" fill="#fff"/>`;
+  return g('Himmel',0,q('M-900-400h2200v1200h-2200z')) + g('Sonne',1,o(318,150,38))
+  + g('Wolke',3,q('M30 210a24 24 0 0138-20 32 32 0 0160 6 20 20 0 01-2 40H46a22 22 0 01-16-26z'))
+  + g('Berg',5,q('M-900 470q450-160 920-40t260-20 1020 40v400h-2200z')) + g('Wiese',2,q('M-900 540q520-90 1100-50t1100 20v400h-2200z'))
+  + g('Fahnen',3,je((x,y,d) => q(`M${x-1.5} ${y-d+4}v-34h3l26 9-26 9v16z`)))
+  + turm('M') + g('Mauer',5,q('M112 516V350h14v16h10v-16h14v16h10v-16h14v16h10v-16h14v16h10v-16h14v16h10v-16h14v16h10v-16h14v16h16v150z')+s('M240 366h36v150h-36z'))
+  + g('Tor',4,q('M166 516v-56a34 34 0 0168 0v56z')+s('M198 427h4v89h-4z')) + turm('L') + turm('R')
+  + g('Fenster',2,je((x,y) => q(`M${x-12} ${y+62}v-24a12 12 0 0124 0v24z`)))
+  + g('Weg',0,q('M166 516h68q10 60 60 130v200H86v-200q60-70 80-130z'))
+  + g('Büsche',4,[[62,520],[338,520]].map(([x,y]) => q(`M${x-46} ${y+16}a18 18 0 0110-32 24 24 0 0144-10 22 22 0 0136 14 16 16 0 010 28z`)).join(''))
+  + g('Blumen',3,[[46,566],[92,590],[318,570],[358,592]].map(b => blume(...b)).join(''));
+}},
+{ name:'Meer', start:'Blubb! Der Nebel ist ins Meer getaucht. Alle Fische sind jetzt grau.', fertig:'Das Meer ist wieder bunt!', zeichne(g) {
+  const fisch = (x,y,m) => `<g transform="translate(${x} ${y}) scale(${m} 1)">${q('M34 0l30-22q-6 22 0 44z')}${q('M-6-20q14-20 28 3z')}<ellipse rx="42" ry="24"/>${s('M-38 8q38 22 74-2-10 18-36 18-24 0-38-16z')}</g>`;
+  return g('Wasser',0,q('M-900-400h2200v1200h-2200z')) + g('Lichtstrahlen',1,q('M40-400h60L70 470H-40zM190-400h50l30 850h-90zM330-400h60l110 830h-90z'))
+  + g('Felsen',2,q('M250 560q10-110 60-120 30-60 70-20 40-10 60 60v90z')+s('M340 420q20-20 40 0 40-10 60 60v90h-70q10-90-30-150z'))
+  + g('Segel',3,q('M108 356V232q-46 30-64 104zM118 356V246q46 20 62 90z')) + g('Schiff',4,q('M106 220h12v150h-12z')+q('M26 366l170-12q-4 66-40 92H66q-30-26-40-80z')+s('M33 392l158-10q-10 44-35 64H66q-22-20-33-54z'))
+  + g('Sand',5,q('M-900 520q500-60 1100-14t1100-10v400h-2200z'))
+  + g('Algen',4,q('M206 530q-26-40-4-74t-6-66q34 34 18 70t12 70zM236 532q-10-30 6-52t0-50q26 28 14 54t2 50z'))
+  + g('Linke Koralle',5,q('M44 566V530q-28-4-26-40 12-6 14 4 0 18 12 20V470q8-12 18 0v28q12-2 12-20 8-10 16 0-2 34-28 38v50z'))
+  + g('Rechte Koralle',1,q('M344 580v-44q-26 0-26-34 10-10 16 2 0 14 10 14v-30q8-12 18 0v44q12-2 12-22 10-10 16 2 0 36-28 40v28z'))
+  + g('Krake',3,q('M236 372q-34 26-24 54 12 2 14-10 0-16 20-26-14 34 6 52 12-2 8-14-8-14 10-32 14 18 4 34 0 14 12 12 20-20 6-52 20 10 20 26 4 12 16 8 10-28-22-54z')+q('M222 340q0-52 48-52t48 52q0 40-48 40t-48-40z')+s('M288 291q30 8 30 49 0 34-34 39 24-40 4-88z'))
+  + blick(254,336,8)+blick(286,336,8)+mund('M260 354q10 8 20 0')
+  + g('Großer Fisch',1,fisch(300,210,-1))+blick(324,204)+mund('M334 218q-6 4-10 1') + g('Kleiner Fisch',4,`<g transform="translate(86 176) scale(.8)">${fisch(0,0,1)}</g>`)+blick(66,172)
+  + g('Schildkröte',5,`<ellipse cx="238" cy="500" rx="17" ry="14"/>`+q('M128 500q-14 26-30 26 0-20 14-34zM196 506q14 22 30 24 0-18-12-32zM112 494l-16-4 16-10z')) + blick(243,496,4)
+  + g('Panzer',2,q('M106 502q4-50 58-50t60 50q-60 14-118 0z')+s('M150 453q-10 26 0 54h28q10-28 0-54-14-3-28 0z'))
+  + g('Muschel',3,q('M112 604q-50-14-40-46 12-24 40-24t40 24q10 32-40 46z')+s('M108 536h8l2 64h-12zM84 546l8-4 14 56zM140 546l-8-4-14 56z')) + g('Perle',1,o(180,592,14))
+  + g('Seestern',4,q('M254 556l9 19 21 2-15 15 4 21-19-10-19 10 4-21-15-15 21-2z')) + g('Luftblasen',3,o(210,270,11)+o(196,240,7)+o(214,214,14)+o(372,300,10)+o(362,272,6)+o(24,240,9));
+}},
+{ name:'Schatzhöhle', start:'Oje! Der Nebel ist in die Drachenhöhle gekrochen. Sogar der Schatz ist grau.', fertig:'Der Schatz funkelt und der Drache freut sich!', zeichne(g) {
+  const kristall = (x,y,m) => `<g transform="translate(${x} ${y}) scale(${m})">${q('M-16 0l-6-60 12-22 14 20-2 62z')}${q('M4 0l2-38 14-14 10 16-6 36z')}${q('M-20 0l-16-30 4-14 14 8 8 36z')}${s('M-10-82l14 20-2 62h-8z')}</g>`;
+  return g('Höhlenwand',2,q('M-900-400h2200v1200h-2200z')) + g('Nachthimmel',0,q('M214 440V250q0-86 80-86t80 86v190z')) + g('Mond',3,q('M316 196a34 34 0 100 60 38 38 0 010-60z'))
+  + g('Tropfsteine',4,q('M-900-400h2200v560h-900l-18-26-20 26h-60l-14-20-14 20H168l-20 64-22-64H98l-24 92-24-92H20l-16 40-16-40h-888z'))
+  + g('Boden',5,q('M-900 470q300-50 700-34t500-6 1000 30v400h-2200z'))
+  + g('Fackel',1,q('M26 330h20l-5 74H31zM20 322h32v12H20z')) + g('Flamme',3,q('M36 262q30 32 16 58H20q-14-20 4-34 2 10 8 8 0-18 4-32z'))
+  + g('Linker Kristall',1,kristall(60,496,1)) + g('Rechter Kristall',0,kristall(360,498,1.1)) + g('Kleiner Kristall',3,kristall(344,590,.6))
+  + g('Drachenflügel',3,q('M168 350Q120 270 84 292q12 14 6 30 16 0 18 18 16-2 24 20zM214 350q48-80 84-58-12 14-6 30-16 0-18 18-16-2-24 20z'))
+  + g('Stacheln',4,q('M190 230l12 28h-24zM166 238l14 22-22 6zM216 238l6 28-22-6zM262 474l22-10-2 24zM284 460l22-4-8 22z'))
+  + g('Drache',5,q('M228 470q50 26 74-18 14 4 10 18-26 52-90 34z')+q('M191 332q50 0 52 82 0 74-52 76-52-2-52-76 2-82 52-82z')+q('M148 284q0-36 43-36t43 36q8 50-43 56-51-6-43-56z')+q('M136 474q-6 24 14 24h32q0-26-22-30zM246 474q6 24-14 24h-32q0-26 22-30z'))
+  + g('Drachenbauch',1,`<ellipse cx="191" cy="424" rx="30" ry="46"/>`+s('M164 404q27 8 54 0v5q-27 8-54 0zM161 424q30 8 60 0v5q-30 8-60 0zM164 444q27 8 54 0v5q-27 8-54 0z'))
+  + blick(174,288,9)+blick(208,288,9)+mund('M176 318q15 12 30 0')
+  + g('Goldmünzen',3,[[94,534],[114,522],[136,530],[158,520],[180,528],[202,520],[222,532],[126,512],[172,508],[196,510]].map(([x,y])=>o(x,y,13)).join('')) + g('Truhendeckel',4,q('M76 530l-22-36q0-22 16-24l16 60z')+q('M76 540h170v-8H76z'))
+  + g('Truhe',2,q('M76 540h170v66H76z')+s('M96 540h12v66H96zM214 540h12v66h-12z')) + `<g pointer-events="none">${k(161,556,12,'#fff')}${p('M158 552h6l3 12h-12z','#2b2a4a')}</g>` + g('Edelsteine',0,q('M276 560h26l10 12-23 24-23-24zM30 566h20l8 10-18 20-18-20z'));
+}},
+{ name:'Himmelsinseln', start:'Hoppla! Der Nebel ist zu den Himmelsinseln geflogen. Die Schnecke findet ihr Haus nicht mehr.', fertig:'Die Inseln strahlen und die Schnecke ist zu Hause!', zeichne(g) {
+  const insel = (nr,x,y,b) => g(`Erde der ${nr} Insel`,4,q(`M${x-b} ${y}h${2*b}q-10 34-${b*.55} 48-${b*.2} 40-${b*.45} 46-${b*.3}-10-${b*.5}-44-${b*.4}-10-${b*.5}-50z`)) + g(`Gras der ${nr} Insel`,2,q(`M${x-b-6} ${y+10}q-4-26 24-26h${2*b-36}q28 0 24 26-14 16-26 2-14 18-28 0-14 18-28 0-14 16-28 0-14 18-28 0-10 10-${Math.max(8,2*b-150)}-2z`));
+  return g('Himmel',0,q('M-900-400h2200v1200h-2200z')) + g('Regenbogen außen',3,q('M-20 460a220 220 0 01440 0h-34a186 186 0 00-372 0z')) + g('Regenbogen innen',5,q('M14 460a186 186 0 01372 0h-34a152 152 0 00-304 0z'))
+  + g('Sonne',1,o(66,176,34)+Array.from({length:8},(_,i)=>`<path d="M61-52h10l-5-16z" transform="translate(0 176) rotate(${i*45} 66 0)"/>`).join(''))
+  + g('Wolken',3,[[290,160],[30,420],[330,600]].map(([x,y])=>q(`M${x-34} ${y+14}a16 16 0 018-30 24 24 0 0144-6 18 18 0 0126 36z`)).join(''))
+  + insel('oberen',284,308,82) + insel('linken',104,410,82) + insel('unteren',262,540,96)
+  + g('Haus',1,q('M252 294v-54h62v54z')+s('M294 240h20v54h-20z')) + g('Hausdach',4,q('M242 242l41-46 41 46z')) + `<g pointer-events="none">${p('M262 294v-24a10 10 0 0120 0v24z','#fff')}${k(277,282,2,'#2b2a4a')}</g>`
+  + g('Baumstamm',5,q('M80 396l6-60h16l6 60z')) + g('Baumkrone',1,q('M60 340a28 28 0 01-4-50 38 38 0 0174-8 30 30 0 014 58z'))
+  + g('Stern',3,q('M190 330l9 19 21 2-15 15 4 21-19-10-19 10 4-21-15-15 21-2z'))
+  + g('Schnecke',3,q('M190 526q-4-14 10-16l-6-40q12-10 20 2l6 36h88q14 4 14 18z')) + g('Schneckenhaus',5,o(276,476,34)+s('M276 442a34 34 0 010 68 40 40 0 000-68z'))
+  + `<g pointer-events="none">${li('M276 476a7 7 0 017 7 14 14 0 01-27-5 21 21 0 0141-4','#2b2a4a',2.500)}${li('M198 470l-8-20M210 470l4-22','#2b2a4a',3)}${k(190,449,5,'#2b2a4a')}${k(214,447,5,'#2b2a4a')}</g>`+mund('M196 492q5 5 11 2');
+}},
+];
+const szene = () => SZENEN[S.bild % SZENEN.length];
+const rahmen = () => hoch() ? ['0 118 400 500','xMidYMid meet'] : ['0 0 400 640','xMidYMax slice'];
+const nebelwert = () => (.5*(1-Object.keys(Z.farben).length/18)).toFixed(2);
+const ausmalbild = () => {
+  const g = (id,grau,d) => `<g data-f="${id}" role="button" aria-label="${id}" fill="${Z.farben[id] || GRAU[grau]}" stroke="#2b2a4a" stroke-opacity=".32" stroke-width="1.5" stroke-linejoin="round">${d}</g>`;
+  const [v,a] = rahmen();
+  return `<svg viewBox="${v}" preserveAspectRatio="${a}" role="group" aria-label="${szene().name} zum Ausmalen">${szene().zeichne(g)}<path id="nebel" pointer-events="none" d="M-900 486q325-40 650-8t650-8 900 14v70q-325-36-650 0t-650 0-900 0z" fill="#fff" opacity="${nebelwert()}"/></svg>`;
+};
+
+// ---------- Spielstand: bleibt nur in diesem Browser ----------
+const S = Object.assign({muenzen:0, besitz:[], an:{...GRUND}, bild:0, stapel:[], menschen:'Mama, Papa, Oma, Opa', katzen:'', messungen:[]}, (() => { try { return JSON.parse(localStorage.getItem('sch-spiel')) || {}; } catch { return {}; } })());
+const merken = () => { try { localStorage.setItem('sch-spiel', JSON.stringify(S)); } catch {} };
+
+// ---------- Zustand einer Runde ----------
+const $ = id => document.getElementById(id);
+const sicher = t => t.replace(/[&<>"']/g, z => `&#${z.charCodeAt(0)};`);
+const Z = {};
+const mischen = a => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+// Wörter kommen von einem gemischten Stapel: alle 40 sind dran, bevor sich eines wiederholt
+const zieh = verboten => {
+  let i = S.stapel.findIndex(w => WOERTER[w] && !verboten.includes(w));
+  if (i < 0) { S.stapel = [...S.stapel, ...mischen(Object.keys(WOERTER))]; i = S.stapel.findIndex(w => WOERTER[w] && !verboten.includes(w)); }
+  return S.stapel.splice(i,1)[0];
+};
+const liste = t => t.split(',').map(n => n.trim()).filter(Boolean);
+const figuren = () => { const f = [...liste(S.menschen).map((n,i) => ({name:sicher(n), bild:mensch(i)})), ...liste(S.katzen).map((n,i) => ({name:sicher(n), bild:tier(i)}))]; return f.length ? f : [{name:'Mama', bild:mensch(0)}]; };
+const neu = () => Object.assign(Z, {saetze:[], nr:0, farben:{}, tropfen:0, pinsel:FARBEN.Rosa, urteile:[], wahl:null, nochmal:false});
+const ziehSaetze = () => {
+  const f = figuren(); let wer = [], schon = [];
+  Z.saetze = mischen(MUSTER.filter(m => !m.zwei || f.length > 1)).slice(0,SAETZE).map(m => {
+    if (wer.length < 2) wer = [...wer, ...mischen(f)];
+    const a = wer.shift(), b = f.length > 1 ? mischen(f.filter(x => x !== a))[0] : a;
+    const w1 = zieh([...schon, 'schloss', 'schrank']); schon.push(w1);
+    const w2 = m.ort || zieh([...schon, 'schloss', 'schrank']); schon.push(w2);
+    return {m, a, b, bilder:[w1,w2]};
+  });
+  merken();
+};
+
+// ---------- Mikrofon: Aufnahme bleibt nur im Arbeitsspeicher ----------
+let ohneMikro = '', strom = null, rekorder = null, uhr = 0, url = '', ton = null;
+const stromAus = () => { strom?.getTracks().forEach(t => t.stop()); strom = null; };
+const verwerfen = () => { ton?.pause(); ton = null; if (url) URL.revokeObjectURL(url); url = ''; };
+const oeffnen = async () => {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('fehlt');
+  strom = await navigator.mediaDevices.getUserMedia({audio:true});
+};
+// Nimmt höchstens sek Sekunden auf und übergibt danach den Ton (oder null)
+const aufnehmen = async (sek, fertig) => {
+  await oeffnen();
+  const teile = [], typ = format(), r = new MediaRecorder(strom, typ ? {mimeType:typ} : {});
+  r.ondataavailable = e => e.data.size && teile.push(e.data);
+  r.onstop = () => { clearTimeout(uhr); stromAus(); rekorder = null; fertig(teile.length ? new Blob(teile, {type:r.mimeType}) : null); };
+  r.start(); rekorder = r;
+  uhr = setTimeout(() => rekorder?.stop(), sek*1000);
+};
+const format = () => ['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
+const grund = e => e.name === 'NotFoundError' ? 'Es wurde kein Mikrofon gefunden.' : 'Das Mikrofon ist hier nicht freigegeben. Bitte das Mikrofon für diese Seite erlauben, am iPad in den Einstellungen unter Safari. Ohne Aufnahme geht es trotzdem weiter.';
+
+// ---------- Ansichten ----------
+// Die Katze spricht das Kind an (kurz, zum Selberlesen). Eltern bekommen nur eine kleine Leiste unten.
+const klick = (id, fn) => $(id).addEventListener('click', fn);
+const zeige = (sagt, kind, eltern = '', links = ausmalbild()) => {
+  $('bild').innerHTML = links; $('bild').className = '';
+  $('kind').innerHTML = `<div class="katze">${KATZE}<p id="sagt" aria-live="polite">${sagt}</p></div>${kind}`;
+  $('eltern').innerHTML = (ohneMikro && Z.nr === 0 && !Z.wahl ? `<p class="fehler">${ohneMikro}</p>` : '') + eltern;
+  $('spiel').scrollTop = 0;
+};
+const sage = t => { $('sagt').innerHTML = t; };
+const muenzen = () => `<div class="muenzen" id="muenzen" role="img" aria-label="${S.muenzen} Münzen">${I.muenze}<b>${S.muenzen}</b></div>`;
+const verdiene = n => { S.muenzen += n; merken(); if ($('muenzen')) $('muenzen').outerHTML = muenzen(); };
+const satz = () => Z.saetze[Z.nr];
+const satzBild = () => {
+  const {m,a,bilder:[x,y]} = satz(), w = i => `<button class="was" data-w="${WOERTER[i].wort}" aria-label="${WOERTER[i].wort}">${svg('0 0 120 120',BILD[i])}</button>`;
+  return `<div class="satz"><div class="wer">${m.prinzessin ? prinzessin() : `${a.bild}<b>${a.name}</b>`}</div>${w(x)}${m.ort ? I.pfeil : m.tausch ? I.tausch : I.plus}${w(y)}</div>`;
+};
+// Unklares Bild? Antippen zeigt das Wort.
+$('kind').addEventListener('click', e => { const b = e.target.closest('.was'); if (b && !b.querySelector('b')) b.insertAdjacentHTML('beforeend', `<b>${b.dataset.w}</b>`); });
+
+function start() {
+  neu();
+  zeige(`${szene().start}<br><b>Sprich mit mir und mal alles bunt!</b>`,
+    `<div class="gross">${prinzessin()}</div><button class="rund" id="los" aria-label="Los">${I.play}</button><div class="reihe">${muenzen()}<button id="schrank">Prinzessin umziehen</button></div>`,
+    `<details><summary>Für Eltern: ${messStand()}</summary><div class="reihe links"><button id="messen" class="ja">1 Minute erzählen</button><button id="verlauf">Verlauf und Zählen</button></div><p>Zum Messen erst auf „1 Minute erzählen“ tippen, dann dem Kind das iPad geben. Nicht ans SCH erinnern, sonst messt ihr das Üben und nicht den Alltag. Stockt es, nur fragen: „Und dann?“</p><label for="menschen">Wer kommt in den Sätzen vor? Mit Komma trennen.</label><input id="menschen" value="${sicher(S.menschen)}" autocomplete="off"><label for="katzen">Katzen</label><input id="katzen" value="${sicher(S.katzen)}" autocomplete="off"><p>Namen, Münzen, Messwerte und Aufnahmen der Messung bleiben nur in diesem Browser. Übungssätze werden nicht gespeichert.</p><p>${SAETZE} Sätze pro Bild. Während das Kind malt, tippt ihr unten an, wo ein SCH gefehlt hat. Bitte nicht vorsprechen. Die Katze stellt eine Frage, das Kind antwortet mit einem ganzen Satz. Ist ein Bild unklar: antippen, dann steht das Wort da.</p></details>`);
+  for (const f of ['menschen','katzen']) $(f).addEventListener('input', e => { S[f] = e.target.value; merken(); });
+  klick('messen', erzaehlen); klick('verlauf', verlauf);
+  klick('schrank', () => schrank(start));
+  klick('los', async () => {
+    $('los').disabled = true;
+    ziehSaetze();   // mit den aktuellen Namen
+    try { await oeffnen(); ohneMikro = ''; } catch (e) { ohneMikro = grund(e); } finally { stromAus(); }
+    sprechen();
+  });
+}
+
+function sprechen() {
+  verwerfen();
+  const {m,a,b} = satz();
+  zeige(Z.nochmal ? 'Sag den Satz noch einmal.<br>Mach die Lippen rund: SCH!' : m.frage(a.name,b.name) + (Z.nr ? '' : '<br>Sag einen ganzen Satz!'),
+    `${satzBild()}<button class="rund" id="rec" aria-label="${ohneMikro ? 'Weiter' : 'Aufnahme starten'}">${ohneMikro ? I.weiter : I.mikro}</button><p class="tipp" id="tipp">${ohneMikro ? 'Sag den Satz und tipp dann hier.' : 'Tipp und sprich!'}</p>`);
+  klick('rec', async () => {
+    if (ohneMikro) return hoeren();
+    if (rekorder) return rekorder.stop();
+    const b = $('rec'); b.disabled = true;
+    try {
+      await aufnehmen(MAX_SEK, blob => { if (blob) url = URL.createObjectURL(blob); hoeren(); });
+      b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
+      $('tipp').textContent = 'Ich höre zu. Fertig? Tipp noch einmal!';
+    } catch (e) { stromAus(); rekorder = null; ohneMikro = grund(e); sprechen(); }
+  });
+}
+
+const abspielen = async () => {
+  ton ??= new Audio(url); ton.currentTime = 0;
+  try { await ton.play(); } catch { sage('Das kann ich nicht abspielen.<br>Was meinst du: Waren alle SCH da?'); }
+};
+function hoeren() {
+  const wahl = Z.nochmal
+    ? `<button class="rund" id="fertig" aria-label="Weiter">${I.weiter}</button>`
+    : `<div class="wahl"><button id="alle" ${url?'disabled':''}>${perlen(3)}Ja, alle!</button><button id="fehlt" ${url?'disabled':''}>${perlen(2)}Eins hat gefehlt</button></div>`;
+  zeige(Z.nochmal ? (url ? 'Hör mal, wie du jetzt klingst!' : 'Gut gemacht!') : url ? 'Hör dir zu!<br>Waren alle drei SCH da?' : 'Waren alle drei SCH da?',
+    `${satzBild()}${url ? `<button class="rund blau" id="play" aria-label="Anhören">${I.play}</button>` : ''}${wahl}`);
+  if (url) klick('play', async () => { await abspielen(); document.querySelectorAll('.wahl button').forEach(b => b.disabled = false); });
+  if (Z.nochmal) klick('fertig', weiter);
+  else { klick('alle', () => { Z.wahl = 'alle'; malen(); }); klick('fehlt', () => { Z.wahl = 'fehlt'; malen(); }); }
+}
+
+// ---------- Ausmalen ----------
+const palette = () => `<div class="palette" role="radiogroup" aria-label="Farbe">${Object.entries(FARBEN).map(([n,c]) => `<button role="radio" data-c="${c}" aria-label="${n}" aria-checked="${c === Z.pinsel}" style="background:${c}"></button>`).join('')}</div>`;
+const tropfen = () => `<div class="tropfen" id="tropfen" role="img" aria-label="Noch ${Z.tropfen} Farbtropfen">${Array.from({length:Z.tropfen}, () => svg('0 0 24 30', `<path d="M12 2q10 13 10 18a10 9 0 01-20 0Q2 15 12 2z" fill="${Z.pinsel}" stroke="#2b2a4a" stroke-opacity=".5" stroke-width="1.500"/>`)).join('')}</div>`;
+function malbar(danach) {
+  $('bild').classList.add('malen');
+  document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+    Z.pinsel = b.dataset.c;
+    document.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-checked', x === b));
+    $('tropfen').outerHTML = tropfen();
+  }));
+  document.querySelectorAll('[data-f]').forEach(g => {
+    g.setAttribute('tabindex','0');
+    const mal = () => {
+      const id = g.dataset.f;
+      if (!Z.farben[id]) { if (!Z.tropfen) return sage('Deine Tropfen sind leer.<br>Du kannst bunte Stellen noch ändern.'); Z.tropfen--; }
+      Z.farben[id] = Z.pinsel; g.setAttribute('fill', Z.pinsel);
+      $('nebel').setAttribute('opacity', nebelwert());
+      $('tropfen').outerHTML = tropfen(); danach();
+    };
+    g.addEventListener('click', mal);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mal(); } });
+  });
+}
+
+function malen() {
+  Z.tropfen += TROPFEN; verdiene(1);
+  const ziele = [satz().m.verb, ...satz().bilder.map(w => WOERTER[w].wort)], fehlt = new Set();
+  let bewertet = false;
+  zeige(`Eine Münze und ${TROPFEN} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
+    `${tropfen()}${palette()}<button class="rund" id="next" aria-label="Weiter">${I.weiter}</button>${muenzen()}`,
+    `<p>Eltern: Wo hat ein SCH gefehlt?</p><div class="woerter">${ziele.map((w,i) => `<button data-i="${i}" aria-pressed="false">${w}</button>`).join('')}<button class="ok" id="ok">Alle da</button>${url ? '<button id="play">Anhören</button>' : ''}</div>`);
+  malbar(() => { if (!Z.tropfen) sage('Schön! Gefällt es dir?<br>Dann tipp auf den Pfeil.'); });
+  if (url) klick('play', abspielen);
+  document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; fehlt.has(i) ? fehlt.delete(i) : fehlt.add(i);
+    b.setAttribute('aria-pressed', fehlt.has(i)); $('ok').textContent = fehlt.size ? 'Fertig' : 'Alle da';
+  }));
+  const bewerten = () => {
+    bewertet = true;
+    Z.urteile.push({ziele, fehlt:[...fehlt].map(i => ziele[i])});
+    if ((fehlt.size === 0) === (Z.wahl === 'alle')) { verdiene(1); sage('Eine Extra-Münze!<br>Du hast genau hingehört.'); }
+    $('eltern').innerHTML = '<p>Eltern: Danke, notiert.</p>';
+  };
+  klick('ok', bewerten);
+  klick('next', () => {
+    if (!bewertet && fehlt.size) bewerten();   // markiert, aber nicht bestätigt
+    if (fehlt.size) { Z.nochmal = true; sprechen(); } else weiter();
+  });
+}
+
+function weiter() { Z.nochmal = false; Z.wahl = null; Z.nr++; if (Z.nr < SAETZE) return sprechen(); ende(); }
+
+function ende() {
+  verwerfen();
+  const alle = Z.urteile.reduce((s,u) => s+u.ziele.length,0), weg = Z.urteile.flatMap(u => u.fehlt), ok = alle-weg.length;
+  zeige(`${szene().fertig}<br>Mal weiter, wenn du magst.`,
+    `${tropfen()}${palette()}${muenzen()}<div class="reihe"><button id="schrank">Prinzessin umziehen</button><button id="neu" class="ja">Nächstes Bild</button></div>`,
+    `<details><summary>Für Eltern: Ergebnis</summary><p>${alle ? `${ok} von ${alle} SCH richtig (${Math.round(ok/alle*100)} %), ${Z.urteile.length} von ${SAETZE} Sätzen bewertet.` : 'Kein Satz bewertet.'} ${weg.length ? 'Gefehlt bei: '+[...new Set(weg)].map(w => `${w} (${weg.filter(x => x===w).length}×)`).join(', ')+'.' : ''}</p><p>Wird noch nicht gespeichert.</p></details>`);
+  malbar(() => {});
+  klick('schrank', () => schrank(ende));
+  klick('neu', () => { S.bild = (S.bild+1) % SZENEN.length; merken(); start(); });
+}
+
+// ---------- Messung: 1 Minute frei erzählen, danach zählt ein Elternteil ----------
+const MESS_SEK = 60, WENIG = 10;
+const THEMEN = ['Erzähl mir von deinem Tag!<br>Was hast du alles gemacht?', 'Du findest eine geheime Tür.<br>Was ist dahinter?', 'Erzähl mir, was du am liebsten mit deinen Freunden machst!', 'Du kannst einen Tag lang zaubern.<br>Was machst du alles?', 'Erzähl mir von einem Ausflug!<br>Was ist da passiert?', 'Welche Geschichte magst du am liebsten?<br>Erzähl sie mir!'];
+// Tonaufnahmen liegen in IndexedDB, nur in diesem Browser, bis ein Elternteil sie löscht
+const kurzzeit = new Map();
+const db = (art, fn) => new Promise((ok, nein) => {
+  const o = indexedDB.open('sch-messungen', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('ton');
+  o.onerror = () => nein(o.error);
+  o.onsuccess = () => { const t = o.result.transaction('ton', art), r = fn(t.objectStore('ton')); t.oncomplete = () => { o.result.close(); ok(r.result); }; t.onerror = t.onabort = () => { o.result.close(); nein(t.error); }; };
+});
+const tonSichern = async (id, blob) => { kurzzeit.set(id, blob); try { await db('readwrite', s => s.put({daten:tonDaten.get(blob), typ:blob.type}, id)); return true; } catch { return false; } };
+const tonDaten = new WeakMap();
+const tonHolen = async id => { if (kurzzeit.has(id)) return kurzzeit.get(id); try { const t = await db('readonly', s => s.get(id)); return t && new Blob([t.daten], {type:t.typ}); } catch { return null; } };
+const tonLoeschen = async id => { kurzzeit.delete(id); try { await db('readwrite', s => s.delete(id)); } catch {} };
+
+const datum = (id, lang) => new Date(id).toLocaleDateString('de-AT', lang ? {day:'numeric', month:'long', year:'numeric'} : {day:'numeric', month:'numeric'});
+const prozent = m => Math.round(m.richtig/(m.richtig+m.falsch)*100);
+const gezaehlt = () => S.messungen.filter(m => m.richtig != null);
+const messStand = () => {
+  if (S.messungen.some(m => m.richtig == null)) return 'Eine Messung wartet aufs Zählen.';
+  if (!S.messungen.length) return 'Noch keine Messung. Am besten vor dem Üben machen.';
+  const tage = Math.floor((Date.now()-S.messungen.at(-1).id)/864e5);
+  return tage >= 7 ? `Letzte Messung vor ${tage} Tagen. Zeit für die nächste.` : `Letzte Messung am ${datum(S.messungen.at(-1).id, true)}.`;
+};
+
+function erzaehlen() {
+  verwerfen();
+  zeige(THEMEN[S.messungen.length % THEMEN.length], `<button class="rund" id="rec" aria-label="Aufnahme starten">${I.mikro}</button><p class="tipp" id="tipp">Tipp und erzähl!</p><div class="zeit" id="zeit" hidden><i></i></div>`,
+    `<button id="zurueck">Abbrechen</button><p class="fehler" id="mfehler"></p>`);
+  let weg = false;
+  klick('zurueck', () => { weg = true; if (rekorder) rekorder.stop(); else start(); });
+  klick('rec', async () => {
+    if (rekorder) return rekorder.stop();
+    const b = $('rec'); b.disabled = true;
+    try {
+      let von = 0;
+      await aufnehmen(MESS_SEK, async teile => {
+        if (weg || !teile) return start();
+        const id = Date.now(), dauer = Math.min(MESS_SEK, Math.round((performance.now()-von)/1000));
+        const daten = await teile.arrayBuffer(); tonDaten.set(teile, daten);
+        const sicherDa = await tonSichern(id, teile);
+        S.messungen.push({id, dauer, richtig:null, falsch:null}); verdiene(3);
+        danke(id, sicherDa);
+      });
+      von = performance.now(); ohneMikro = '';
+      if (weg) return rekorder?.stop();
+      b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
+      $('tipp').textContent = 'Ich höre dir zu.'; $('zeit').hidden = false;
+    } catch (e) { stromAus(); rekorder = null; if (weg) return; b.disabled = false; $('mfehler').textContent = grund(e).replace(' Ohne Aufnahme geht es trotzdem weiter.', ' Die Messung braucht eine Aufnahme.'); }
+  });
+}
+
+function danke(id, sicherDa) {
+  zeige('Danke, das war spannend!<br>Hier sind 3 Münzen für dich.', `<div class="gross">${prinzessin()}</div>${muenzen()}<button class="rund" id="heim" aria-label="Weiter">${I.weiter}</button>`,
+    `<p>Eltern: Jetzt zählen oder später in Ruhe. Die Aufnahme liegt im Verlauf.${sicherDa ? '' : ' <b>Achtung: Sie ließ sich nicht dauerhaft speichern. Bitte gleich zählen.</b>'}</p><button id="zaehlen">Jetzt zählen</button>`);
+  klick('heim', start); klick('zaehlen', () => zaehlen(id));
+}
+
+const elternseite = html => { verwerfen(); $('bild').innerHTML = ausmalbild(); $('bild').className = ''; $('kind').innerHTML = `<div class="seite">${html}</div>`; $('eltern').innerHTML = ''; $('spiel').scrollTop = 0; };
+
+async function zaehlen(id) {
+  const m = S.messungen.find(x => x.id === id), klicks = [];
+  let zurueck = false;
+  elternseite(`<h2>SCH zählen</h2><p>Aufnahme vom ${datum(id, true)}, ${m.dauer} Sekunden. Bei jedem SCH tippen, auch bei St und Sp am Wortanfang.</p>
+    <div class="reihe"><button id="hoer" class="ja" disabled>Abspielen</button><button id="fuenf" disabled>5 Sekunden zurück</button><button id="langsam" aria-pressed="false" disabled>Langsamer</button></div>
+    <div class="zaehler"><button id="gut"><b id="ngut">0</b>SCH richtig</button><button id="weg"><b id="nweg">0</b>SCH gefehlt</button></div>
+    <p id="stand" aria-live="polite">Noch nichts gezählt.</p>
+    <div class="reihe"><button id="undo" disabled>Letztes zurücknehmen</button><button id="neu0" disabled>Neu zählen</button><button id="sichern" class="ja" disabled>Speichern</button><button id="spaeter">Abbrechen</button></div><p class="fehler" id="zfehler"></p>`);
+  const malen2 = () => {
+    const r = klicks.filter(Boolean).length, f = klicks.length-r;
+    $('ngut').textContent = r; $('nweg').textContent = f;
+    $('stand').textContent = klicks.length ? `${r} von ${klicks.length} richtig (${Math.round(r/klicks.length*100)} %).${klicks.length < WENIG ? ` Unter ${WENIG} SCH ist der Wert sehr ungenau.` : ''}` : 'Noch nichts gezählt.';
+    for (const b of ['undo','neu0','sichern']) $(b).disabled = !klicks.length;
+  };
+  klick('gut', () => { klicks.push(true); malen2(); }); klick('weg', () => { klicks.push(false); malen2(); });
+  klick('undo', () => { klicks.pop(); malen2(); }); klick('neu0', () => { klicks.length = 0; malen2(); });
+  klick('spaeter', () => { zurueck = true; verlauf(); });
+  klick('sichern', () => { zurueck = true; m.richtig = klicks.filter(Boolean).length; m.falsch = klicks.length-m.richtig; merken(); verlauf(); });
+  const blob = await tonHolen(id);
+  if (zurueck) return;
+  if (!blob) { $('zfehler').textContent = 'Die Aufnahme ist in diesem Browser nicht mehr vorhanden.'; return; }
+  url = URL.createObjectURL(blob); ton = new Audio(url); const t = ton;
+  for (const b of ['hoer','fuenf','langsam']) $(b).disabled = false;
+  const taste = () => { if ($('hoer')) $('hoer').textContent = t.paused ? 'Abspielen' : 'Pause'; };
+  t.onplay = t.onpause = t.onended = taste;
+  klick('hoer', () => t.paused ? t.play().catch(() => { $('zfehler').textContent = 'Die Aufnahme lässt sich nicht abspielen.'; }) : t.pause());
+  klick('fuenf', () => { t.currentTime = Math.max(0, t.currentTime-5); });
+  klick('langsam', () => { t.playbackRate = t.playbackRate === 1 ? .7 : 1; $('langsam').setAttribute('aria-pressed', t.playbackRate !== 1); });
+}
+
+function kurve() {
+  const e = $('kurve'); if (!e) return;
+  const d = gezaehlt(), w = e.clientWidth, h = 220, l = 76, r = 28, o = 26, u = 30;
+  const x = i => d.length === 1 ? (l+w-r)/2 : l+(w-l-r)*i/(d.length-1), y = v => o+(h-o-u)*(1-v/100);
+  const jede = Math.ceil(d.length/Math.max(2, Math.floor((w-l)/64)));
+  e.innerHTML = `<svg width="${w}" height="${h}" role="img" aria-label="Anteil richtiger SCH: ${d.map(m => `${datum(m.id)} ${prozent(m)} %`).join(', ')}">`
+    + [0,50,100].map(v => `<path d="M${l-18} ${y(v)}H${w-r}" stroke="#e6dcc6"/><text x="${l-26}" y="${y(v)+5}" text-anchor="end">${v} %</text>`).join('')
+    + `<polyline points="${d.map((m,i) => `${x(i)},${y(prozent(m))}`).join(' ')}" fill="none" stroke="#1f6f8b" stroke-width="2" stroke-linejoin="round"/>`
+    + d.map((m,i) => `<circle cx="${x(i)}" cy="${y(prozent(m))}" r="5" fill="#1f6f8b" stroke="#fff" stroke-width="2"/>${(d.length-1-i) % jede === 0 ? `<text x="${x(i)}" y="${h-8}" text-anchor="middle">${datum(m.id)}</text>` : ''}${i === 0 || i === d.length-1 ? `<text class="wert" x="${x(i)}" y="${y(prozent(m))-11}" text-anchor="middle">${prozent(m)} %</text>` : ''}`).join('')
+    + '</svg>';
+  const ab = ev => { const px = ev.clientX-e.getBoundingClientRect().left, i = d.reduce((b,_,j) => Math.abs(x(j)-px) < Math.abs(x(b)-px) ? j : b, 0), m = d[i]; $('punkt').textContent = `${datum(m.id, true)}: ${m.richtig} von ${m.richtig+m.falsch} SCH richtig (${prozent(m)} %)`; };
+  e.onpointermove = e.onpointerdown = ab;
+}
+
+function verlauf() {
+  const d = gezaehlt(), a = d[0], z = d.at(-1);
+  elternseite(`<h2>${d.length > 1 ? `Von ${prozent(a)} % auf ${prozent(z)} % richtige SCH` : d.length ? `Ausgangswert: ${prozent(a)} % richtige SCH` : 'Verlauf'}</h2>
+    ${d.length ? `<div id="kurve"></div><p id="punkt">Beim freien Erzählen, eine Messung pro Punkt. Einzelne Werte schwanken stark, erst mehrere zeigen eine Richtung.</p>` : '<p>Hier erscheint die Kurve, sobald eine Aufnahme gezählt ist.</p>'}
+    <div class="liste">${[...S.messungen].reverse().map(m => `<div><span><b>${datum(m.id, true)}</b><br>${m.richtig == null ? 'noch nicht gezählt' : `${m.richtig} von ${m.richtig+m.falsch} richtig, ${prozent(m)} %${m.richtig+m.falsch < WENIG ? ' (wenige SCH)' : ''}`}, ${m.dauer} s</span><button data-z="${m.id}">${m.richtig == null ? 'Zählen' : 'Neu zählen'}</button><button data-l="${m.id}">Löschen</button></div>`).join('')}</div>
+    <div class="reihe"><button id="messen" class="ja">1 Minute erzählen</button>${d.length ? '<button id="kopie">Werte kopieren</button>' : ''}<button id="heim">Zum Spiel</button></div>`);
+  kurve();
+  klick('messen', erzaehlen); klick('heim', start);
+  if (d.length) klick('kopie', async () => { const t = ['Datum;richtig;gefehlt;Sekunden', ...d.map(m => `${new Date(m.id).toLocaleDateString('de-AT')};${m.richtig};${m.falsch};${m.dauer}`)].join('\n'); try { await navigator.clipboard.writeText(t); $('kopie').textContent = 'Kopiert'; } catch { $('punkt').textContent = t; } });
+  document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => zaehlen(+b.dataset.z)));
+  document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', async () => {
+    if (!b.dataset.sicher) { b.dataset.sicher = 1; b.textContent = 'Wirklich löschen?'; b.classList.add('rotknopf'); return; }
+    const id = +b.dataset.l; b.disabled = true; await tonLoeschen(id); S.messungen = S.messungen.filter(m => m.id !== id); merken(); verlauf();
+  }));
+}
+addEventListener('resize', kurve);
+
+// ---------- Kleiderschrank: antippen = anprobieren, gekauft wird erst mit dem Knopf ----------
+function schrank(zurueck, sagt = 'Mein Kleiderschrank!<br>Was möchtest du anprobieren?', probe = '') {
+  const hat = id => !KLEIDER[id].preis || S.besitz.includes(id), w = KLEIDER[probe];
+  const an = {...S.an}; if (w) an[w.ort] = probe;
+  zeige(sagt, `<div class="kleider">${Object.entries(KLEIDER).map(([id,d]) => `<button data-k="${id}" class="${id === probe ? 'probe' : ''}" aria-pressed="${an[d.ort] === id}">${svg(d.hinten ? '-4 50 128 96' : AUSSCHNITT[d.ort], d.bild)}<span>${d.name}</span><span class="preis">${id === probe ? 'Vorschau' : an[d.ort] === id ? 'angezogen' : hat(id) ? 'gehört dir' : `${I.muenze}${d.preis}`}</span></button>`).join('')}</div>`, '',
+    `<div class="ankleide">${prinzessin(an)}<div class="reihe">${muenzen()}${w ? `<button class="kauf" id="kauf" ${S.muenzen < w.preis ? 'disabled' : ''}>Kaufen ${I.muenze}${w.preis}</button><button id="nein">Ausziehen</button>` : '<button class="ja" id="fertig">Fertig</button>'}</div></div>`);
+  document.querySelector('.katze').classList.add('fest');
+  const neuZeigen = (t, pr) => { const oben = $('spiel').scrollTop; schrank(zurueck, t, pr); $('spiel').scrollTop = oben; };
+  if (w) {
+    klick('nein', () => neuZeigen('Gut, dann etwas anderes.<br>Was möchtest du anprobieren?'));
+    klick('kauf', () => { if (S.muenzen < w.preis || hat(probe)) return; S.muenzen -= w.preis; S.besitz.push(probe); S.an[w.ort] = probe; merken(); neuZeigen('Schick! Das gehört jetzt dir.'); });
+  } else klick('fertig', zurueck);
+  document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.k, d = KLEIDER[id], fehlt = d.preis-S.muenzen;
+    if (id === probe) return neuZeigen('Gut, dann etwas anderes.<br>Was möchtest du anprobieren?');
+    if (!hat(id)) return neuZeigen(fehlt > 0 ? `So sieht es aus! Zum Kaufen fehlen dir noch ${fehlt} ${fehlt === 1 ? 'Münze' : 'Münzen'}.` : 'So sieht es aus!<br>Möchtest du es kaufen?', id);
+    S.an[d.ort] = S.an[d.ort] === id ? GRUND[d.ort] : id; merken(); neuZeigen('Das steht ihr gut!');
+  }));
+}
+matchMedia('(orientation:portrait)').addEventListener('change', () => {
+  if (!$('nebel')) return;
+  const [v,a] = rahmen(), e = $('bild').firstElementChild; e.setAttribute('viewBox', v); e.setAttribute('preserveAspectRatio', a);
+});
+start();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+navigator.storage?.persist?.().catch(() => {});   // bittet den Browser, den Spielstand nicht zu löschen
+}
+</script>
+</body>
+</html>
