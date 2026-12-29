@@ -20,7 +20,8 @@
 html,body{height:100%;margin:0}
 body{background:var(--paper);color:var(--ink);font:500 17px/1.4 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #app{height:100%;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
-#bild{overflow:hidden;background:#cfd2d6}
+#links{position:relative;overflow:hidden}#haus{position:absolute;left:12px;top:12px;width:56px;height:56px;padding:12px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #2b2a4a40}#haus svg{display:block;width:100%}#haus[hidden]{display:none}
+#bild{height:100%;overflow:hidden;background:#cfd2d6}
 #bild svg{width:100%;height:100%;display:block}
 #spiel{display:flex;flex-direction:column;padding:16px;gap:12px;overflow:auto}
 #kind{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,28px)}
@@ -66,6 +67,9 @@ button:disabled{opacity:.35;cursor:default}
 .fach{width:100%}h3{margin:6px 0 8px;font-size:19px}
 .start{display:flex;gap:16px;justify-content:center;width:100%}.start button{flex:1;max-width:190px;display:grid;justify-items:center;gap:4px;font-size:22px;font-weight:700;color:#fff;background:var(--rot);border-radius:26px;padding:14px;box-shadow:0 6px 0 #8f1f41}.start #gesch{background:var(--blau);box-shadow:0 6px 0 #134b5f}.start svg{width:54px;height:54px}
 .streifen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,42vh)}.streifen div{position:relative;border-radius:18px;overflow:hidden;background:#fff}.streifen svg{display:block;width:100%}.streifen b{position:absolute;left:6px;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.bilder{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;width:100%}.bilder button{padding:0;overflow:hidden;background:#fff;font-size:15px;line-height:1.15;display:flex;flex-direction:column}.bilder button>svg{width:100%;aspect-ratio:1;display:block;pointer-events:none}.bilder span{padding:8px 6px;width:100%;flex:1;display:grid;place-items:center}.bilder .aktiv{box-shadow:0 0 0 4px var(--rot)}
+.balken{display:block;height:8px;width:100%;background:#f3dfb8}.balken i{display:block;height:100%;background:var(--gelb)}
+.menue #kind{justify-content:flex-start}.menue h3{width:100%;margin:4px 0 0}
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;width:100%}.galerie button{padding:0;overflow:hidden;aspect-ratio:400/500;background:#fff}.galerie svg{width:100%;height:100%;display:block;pointer-events:none}.galerie [aria-pressed=true]{box-shadow:0 0 0 4px var(--blau)}#bild .muenzen svg{width:38px;height:38px}
 .fest{position:sticky;top:-16px;z-index:1;background:var(--paper);padding:12px 0}
 .links{justify-content:flex-start}h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
@@ -86,7 +90,7 @@ label{display:block;margin-top:8px}input,select{font:inherit;font-size:16px;colo
 </head>
 <body>
 <div id="app">
-  <div id="bild"></div>
+  <div id="links"><div id="bild"></div><button id="haus" aria-label="Zum Menü" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500L12 4l9 7.500V21h-6v-6H9v6H3z" fill="#2b2a4a"/></svg></button></div>
   <main id="spiel"><section id="kind"></section><aside id="eltern" aria-label="Für Eltern"></aside></main>
 </div>
 <script>
@@ -128,6 +132,7 @@ const BILD = {
 };
 const KATZE = svg('0 0 140 140', `<path d="M104 118q34-6 24-44" stroke="#d9772b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M36 132q-4-50 34-50t34 50z" fill="#ee9342"/><path d="M54 132q-2-32 16-32t16 32z" fill="#ffe9cf"/><path d="M32 52L30 12l28 18zM108 52l2-40-28 18z" fill="#ee9342"/><path d="M37 34l-1-12 12 8zM103 34l1-12-12 8z" fill="#f7b6a8"/><ellipse cx="70" cy="58" rx="42" ry="34" fill="#ee9342"/><path d="M62 25h5v15h-5zM73 25h5v15h-5z" fill="#c9651f"/><ellipse cx="70" cy="72" rx="20" ry="14" fill="#ffe9cf"/><circle cx="52" cy="54" r="6" fill="#2b2a4a"/><circle cx="88" cy="54" r="6" fill="#2b2a4a"/><circle cx="54" cy="52" r="2" fill="#fff"/><circle cx="90" cy="52" r="2" fill="#fff"/><path d="M65 64h10l-5 6z" fill="#c8335f"/><ellipse cx="70" cy="77" rx="4.500" ry="5.500" fill="#8f1f41"/><path d="M44 70l-26-4m26 10l-25 5m77-11l26-4m-26 10l25 5" stroke="#8a4a1b" stroke-width="2"/>`);
 const I = {
+  kleid: svg('0 0 24 24','<path d="M8 2l1 3q3 2 6 0l1-3 2 1v5l-2 3 5 10q-9 3-18 0l5-10-2-3V3z" fill="#fff"/>'),
   buch: svg('0 0 24 24','<path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2z" fill="#fff"/><path d="M12 6v14" stroke="#1f6f8b" stroke-width="1.500"/>'),
   mikro: svg('0 0 24 24','<rect x="8.500" y="2" width="7" height="13" rx="3.500" fill="#fff"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>'),
   stopp: svg('0 0 24 24','<rect x="5" y="5" width="14" height="14" rx="2.500" fill="#fff"/>'),
@@ -396,15 +401,15 @@ const SZENEN = [
 const szene = () => SZENEN[Z.bild % SZENEN.length];
 const rahmen = () => hoch() ? ['0 118 400 500','xMidYMid meet'] : ['0 0 400 640','xMidYMax slice'];
 const nebelwert = () => (.5*(1-Object.keys(Z.farben).length/18)).toFixed(2);
-const ausmalbild = (farben = Z.farben, bild = Z.bild) => {
+const ausmalbild = (farben = Z.farben, bild = Z.bild, klein = false) => {
   const sz = SZENEN[bild % SZENEN.length], aktiv = farben === Z.farben;
   const g = (id,grau,d) => `<g data-f="${id}" role="button" aria-label="${id}" fill="${farben[id] || GRAU[grau]}" stroke="#2b2a4a" stroke-opacity=".32" stroke-width="1.5" stroke-linejoin="round">${d}</g>`;
-  const [v,a] = rahmen();
+  const [v,a] = klein ? ['0 130 400 400','xMidYMid slice'] : rahmen();
   return `<svg viewBox="${v}" preserveAspectRatio="${a}" role="group" aria-label="${sz.name}">${sz.zeichne(g)}${!aktiv ? '' : `<path id="nebel" pointer-events="none" d="M-900 486q325-40 650-8t650-8 900 14v70q-325-36-650 0t-650 0-900 0z" fill="#fff" opacity="${nebelwert()}"/>`}</svg>`;
 };
 
 // ---------- Spielstand: bleibt nur in diesem Browser ----------
-const S = Object.assign({muenzen:0, besitz:[], an:{...GRUND}, bild:0, stapel:[], menschen:'Mama, Papa, Oma, Opa', katzen:'', messungen:[], muster:[], geschichten:[], galerie:[], alltag:[], schwerpunkt:'mitte', stand:0}, (() => { try { return JSON.parse(localStorage.getItem('sch-spiel')) || {}; } catch { return {}; } })());
+const S = Object.assign({muenzen:0, besitz:[], an:{...GRUND}, bild:0, stapel:[], menschen:'Mama, Papa, Oma, Opa', katzen:'', messungen:[], muster:[], geschichten:[], galerie:[], alltag:[], schwerpunkt:'mitte', runden:{}, erzaehlt:[], stand:0}, (() => { try { return JSON.parse(localStorage.getItem('sch-spiel')) || {}; } catch { return {}; } })());
 const merken = () => { try { localStorage.setItem('sch-spiel', JSON.stringify(S)); } catch {} };
 
 S.an = {...GRUND, ...S.an};
@@ -428,7 +433,19 @@ if (S.stand < 5) {
   if (gespielt) { S.stapel = mischen(NEUE_WOERTER); S.muster = mischen(['wäscht','erwischt','mischt','fischt','streichelt','schrubbt','bestaunt','schmückt','verspeist']); S.bild = 4; }
   S.stand = 5; merken();
 }
-const neu = () => Object.assign(Z, {art:'satz', anzahl:SAETZE, bild:S.bild, saetze:[], geschichten:[], nr:0, farben:{}, tropfen:0, pinsel:FARBEN.Rosa, urteile:[], wahl:null, nochmal:false, fertig:false});
+// Ein Bild ist fertig, wenn 18 Punkte (= Farbtropfen) verdient sind: 3 pro Satz, 9 pro Geschichte, beliebig gemischt.
+// Angefangene Bilder stehen in S.runden und gehen nach einem Neustart genau dort weiter.
+const VOLL = 18;
+const neu = (bild = S.bild) => {
+  const da = S.runden[bild] || {};
+  Object.assign(Z, {art:'satz', bild, saetze:[], geschichten:[], nr:0, farben:{...da.farben}, punkte:da.punkte || 0, tropfen:da.tropfen || 0, schritte:da.schritte || 0, urteile:[...(da.urteile || [])], pinsel:da.pinsel || FARBEN.Rosa, wahl:null, nochmal:false, fertig:false});
+};
+const sichern = () => { if (!Z.fertig && Z.punkte) { S.runden[Z.bild] = {farben:Z.farben, punkte:Z.punkte, tropfen:Z.tropfen, schritte:Z.schritte, urteile:Z.urteile, pinsel:Z.pinsel}; merken(); } };
+const belohne = (punkte, muenzen) => {
+  Z.punkte += punkte; Z.schritte++;
+  Z.tropfen = Math.min(Z.tropfen+punkte, VOLL-Object.keys(Z.farben).length);
+  sichern(); verdiene(muenzen);
+};
 // Nimmt n verschiedene Einträge vom Stapel; erst wenn alle dran waren, geht es von vorne los
 const vomStapel = (name, alle, n) => {
   const raus = [];
@@ -445,6 +462,7 @@ const ziehSaetze = () => {
   // Schwerpunkt Mitte/Ende: 4 von 6 Verben und mindestens ein Bild pro Satz üben SCH in der Mitte oder am Ende
   const wahl = fest ? [...vomStapel('muster', VERB_MITTE, 4), ...vomStapel('muster', verben.filter(v => !VERB_MITTE.includes(v)), 2)] : vomStapel('muster', verben, SAETZE);
   const leicht = mischen([1,1,0,0,0,0]);
+  Z.art = 'satz'; Z.nr = 0;
   Z.saetze = mischen(wahl).map((v,i) => {
     const m = MUSTER.find(x => x.verb === v);
     if (wer.length < 2) wer = [...wer, ...mischen(f)];
@@ -456,15 +474,15 @@ const ziehSaetze = () => {
   merken();
 };
 
-const ziehGeschichten = () => {
-  Z.art = 'geschichte'; Z.anzahl = 2;
-  Z.geschichten = vomStapel('geschichten', GESCHICHTEN.map(g => g.id), 2).map(id => { const [a,b] = mischen(figuren()); return {g:GESCHICHTEN.find(g => g.id === id), a, b:b || a}; });
-  const auf = mischen(AUFGABEN); Z.geschichten.forEach((x,i) => { x.aufgabe = auf[i]; });
+const ziehGeschichte = id => {
+  const [a,b] = mischen(figuren());
+  if (id) S.geschichten = S.geschichten.filter(x => x !== id); else [id] = vomStapel('geschichten', GESCHICHTEN.map(g => g.id), 1);
   merken();
+  Object.assign(Z, {art:'geschichte', nr:0, geschichten:[{g:GESCHICHTEN.find(g => g.id === id), a, b:b || a, aufgabe:mischen(AUFGABEN)[0]}]});
 };
 
 // ---------- Mikrofon: Aufnahme bleibt nur im Arbeitsspeicher ----------
-let ohneMikro = '', strom = null, rekorder = null, uhr = 0, url = '', ton = null;
+let ansicht = 0, mikroOk = false, ohneMikro = '', strom = null, rekorder = null, uhr = 0, url = '', ton = null;
 const stromAus = () => { strom?.getTracks().forEach(t => t.stop()); strom = null; };
 const verwerfen = () => { ton?.pause(); ton = null; if (url) URL.revokeObjectURL(url); url = ''; };
 const oeffnen = async () => {
@@ -473,13 +491,17 @@ const oeffnen = async () => {
 };
 // Nimmt höchstens sek Sekunden auf und übergibt danach den Ton (oder null)
 const aufnehmen = async (sek, fertig) => {
+  const vorher = ansicht;
   await oeffnen();
+  if (vorher !== ansicht) { stromAus(); return false; }   // inzwischen ins Menü gewechselt
   const teile = [], typ = format(), r = new MediaRecorder(strom, typ ? {mimeType:typ} : {});
   r.ondataavailable = e => e.data.size && teile.push(e.data);
   r.onstop = () => { clearTimeout(uhr); stromAus(); rekorder = null; fertig(teile.length ? new Blob(teile, {type:r.mimeType}) : null); };
   r.start(); rekorder = r;
   uhr = setTimeout(() => rekorder?.stop(), sek*1000);
+  return true;
 };
+const abbrechen = () => { clearTimeout(uhr); if (rekorder) { rekorder.onstop = null; rekorder.stop(); rekorder = null; } stromAus(); verwerfen(); };
 const format = () => ['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t => MediaRecorder.isTypeSupported(t));
 const grund = e => e.name === 'NotFoundError' ? 'Es wurde kein Mikrofon gefunden.' : 'Das Mikrofon ist hier nicht freigegeben. Bitte das Mikrofon für diese Seite erlauben, am iPad in den Einstellungen unter Safari. Ohne Aufnahme geht es trotzdem weiter.';
 
@@ -487,9 +509,10 @@ const grund = e => e.name === 'NotFoundError' ? 'Es wurde kein Mikrofon gefunden
 // Die Katze spricht das Kind an (kurz, zum Selberlesen). Eltern bekommen nur eine kleine Leiste unten.
 const klick = (id, fn) => $(id).addEventListener('click', fn);
 const zeige = (sagt, kind, eltern = '', links = ausmalbild()) => {
+  ansicht++; document.body.className = ''; $('haus').hidden = false;
   $('bild').innerHTML = links; $('bild').className = '';
   $('kind').innerHTML = `<div class="katze">${KATZE}<p id="sagt" aria-live="polite">${sagt}</p></div>${kind}`;
-  $('eltern').innerHTML = (ohneMikro && Z.nr === 0 && !Z.wahl ? `<p class="fehler">${ohneMikro}</p>` : '') + eltern;
+  $('eltern').innerHTML = (ohneMikro && Z.schritte === 0 && !Z.wahl ? `<p class="fehler">${ohneMikro}</p>` : '') + eltern;
   $('spiel').scrollTop = 0;
 };
 const sage = t => { $('sagt').innerHTML = t; };
@@ -503,23 +526,47 @@ const satzBild = () => {
 // Unklares Bild? Antippen zeigt das Wort.
 $('kind').addEventListener('click', e => { const b = e.target.closest('.was'); if (b && !b.querySelector('b')) b.insertAdjacentHTML('beforeend', `<b>${b.dataset.w}</b>`); });
 
+const elternInfo = () => `<details><summary>Für Eltern: ${messStand()}</summary><div class="reihe links"><button id="messen" class="ja">1 Minute erzählen</button><button id="verlauf">Verlauf und Zählen</button></div><p>Zum Messen erst auf „1 Minute erzählen“ tippen, dann dem Kind das iPad geben. Nicht ans SCH erinnern, sonst messt ihr das Üben und nicht den Alltag. Stockt es, nur fragen: „Und dann?“</p><label for="menschen">Wer kommt in den Sätzen vor? Mit Komma trennen.</label><input id="menschen" value="${sicher(S.menschen)}" autocomplete="off"><label for="katzen">Katzen</label><input id="katzen" value="${sicher(S.katzen)}" autocomplete="off"><label for="schwerpunkt">Schwerpunkt der Sätze</label><select id="schwerpunkt"><option value="mitte">SCH in der Mitte und am Ende</option><option value="alles">Alles gemischt</option></select><p>Namen, Münzen, Messwerte und Aufnahmen der Messung bleiben nur in diesem Browser. Übungssätze werden nicht gespeichert.</p><p><b>Sätze:</b> 6 Sätze füllen ein Bild. <b>Geschichten:</b> 2 füllen ein Bild. Beides lässt sich mischen. Geschichten sind näher am Alltag. Dort weist nichts aufs SCH hin, bitte auch nicht daran erinnern. Während das Kind malt, tippt ihr unten an, wo ein SCH gefehlt hat. Bitte nicht vorsprechen. Die Katze stellt eine Frage, das Kind antwortet mit einem ganzen Satz. Ist ein Bild unklar: antippen, dann steht das Wort da.</p></details>`;
+// Menü: Bild oder Geschichte frei wählen
 function start() {
-  neu();
-  zeige(`${szene().start}<br><b>Sprich mit mir und mal alles bunt!</b>`,
-    `<div class="gross">${prinzessin()}</div><div class="start"><button id="los">${I.mikro}Sätze</button><button id="gesch">${I.buch}Geschichte</button></div><div class="reihe">${muenzen()}<button id="schrank">Prinzessin umziehen</button>${S.galerie.length ? '<button id="bilder">Meine Bilder</button>' : ''}</div>`,
-    `<details><summary>Für Eltern: ${messStand()}</summary><div class="reihe links"><button id="messen" class="ja">1 Minute erzählen</button><button id="verlauf">Verlauf und Zählen</button></div><p>Zum Messen erst auf „1 Minute erzählen“ tippen, dann dem Kind das iPad geben. Nicht ans SCH erinnern, sonst messt ihr das Üben und nicht den Alltag. Stockt es, nur fragen: „Und dann?“</p><label for="menschen">Wer kommt in den Sätzen vor? Mit Komma trennen.</label><input id="menschen" value="${sicher(S.menschen)}" autocomplete="off"><label for="katzen">Katzen</label><input id="katzen" value="${sicher(S.katzen)}" autocomplete="off"><label for="schwerpunkt">Schwerpunkt der Sätze</label><select id="schwerpunkt"><option value="mitte">SCH in der Mitte und am Ende</option><option value="alles">Alles gemischt</option></select><p>Namen, Münzen, Messwerte und Aufnahmen der Messung bleiben nur in diesem Browser. Übungssätze werden nicht gespeichert.</p><p><b>Sätze:</b> 6 Sätze pro Bild. <b>Geschichte:</b> 2 Geschichten zu je 4 Bildern pro Bild, das ist näher am Alltag. Dort weist nichts aufs SCH hin, bitte auch nicht daran erinnern. Während das Kind malt, tippt ihr unten an, wo ein SCH gefehlt hat. Bitte nicht vorsprechen. Die Katze stellt eine Frage, das Kind antwortet mit einem ganzen Satz. Ist ein Bild unklar: antippen, dann steht das Wort da.</p></details>`);
+  abbrechen(); neu();
+  const letzte = i => { const r = S.runden[i]; return r ? {...r.farben} : {...S.galerie.filter(x => x.bild === i).at(-1)?.farben}; };
+  zeige('Was möchtest du machen?',
+    `<div class="start"><button id="geschichten">${I.buch}Geschichten</button><button id="schrank">${I.kleid}Umziehen</button></div><div class="reihe">${muenzen()}${S.galerie.length ? '<button id="bilder">Meine Bilder</button>' : ''}</div>
+    <h3>Such dir ein Bild aus</h3><div class="bilder">${SZENEN.map((s,i) => { const r = S.runden[i], fertig = S.galerie.some(x => x.bild === i); return `<button data-b="${i}" class="${r ? 'aktiv' : ''}">${ausmalbild(letzte(i), i, true)}${r ? `<span class="balken"><i style="width:${Math.min(100, r.punkte/VOLL*100)}%"></i></span>` : ''}<span>${s.name.replace('lingsg','lings&shy;g')}${r ? '<br><b>Weitermalen</b>' : fertig ? '<br>Noch einmal' : ''}</span></button>`; }).join('')}</div>`,
+    elternInfo());
+  document.body.className = 'menue'; $('haus').hidden = true;
   for (const f of ['menschen','katzen']) $(f).addEventListener('input', e => { S[f] = e.target.value; merken(); });
   $('schwerpunkt').value = S.schwerpunkt; $('schwerpunkt').addEventListener('change', e => { S.schwerpunkt = e.target.value; merken(); });
   klick('messen', erzaehlen); klick('verlauf', verlauf);
-  klick('schrank', () => schrank(start));
+  klick('schrank', () => schrank(start)); klick('geschichten', geschichtenwahl);
   if (S.galerie.length) klick('bilder', () => galerie());
-  const los = (ziehen, erste) => async () => {
-    $('los').disabled = $('gesch').disabled = true;
-    ziehen();   // mit den aktuellen Namen
-    try { await oeffnen(); ohneMikro = ''; } catch (e) { ohneMikro = grund(e); } finally { stromAus(); }
-    erste();
-  };
-  klick('los', los(ziehSaetze, sprechen)); klick('gesch', los(ziehGeschichten, geschichteSprechen));
+  document.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => bildwahl(+b.dataset.b)));
+}
+// Fragt einmal pro Sitzung nach dem Mikrofon und startet dann
+const los = async erste => {
+  const vorher = ansicht;
+  document.querySelectorAll('#kind button').forEach(b => { b.disabled = true; });
+  if (!mikroOk) { try { await oeffnen(); ohneMikro = ''; mikroOk = true; } catch (e) { ohneMikro = grund(e); } finally { stromAus(); } }
+  if (vorher === ansicht) erste();
+};
+function bildwahl(i) {
+  S.bild = i; merken(); neu();
+  if (Z.punkte >= VOLL) return ende();
+  zeige(Z.punkte ? 'Da bist du ja wieder!<br><b>Wie machen wir weiter?</b>' : `${szene().start}<br><b>Sprich mit mir und mal alles bunt!</b>`,
+    `<div class="gross">${prinzessin()}</div><div class="start"><button id="los">${I.mikro}Sätze</button><button id="gesch">${I.buch}Geschichte</button></div>${Z.punkte ? '<button id="leer">Bild neu anfangen</button>' : ''}`);
+  klick('los', () => los(() => { ziehSaetze(); sprechen(); }));
+  klick('gesch', geschichtenwahl);
+  if (Z.punkte) klick('leer', () => { if (!$('leer').dataset.sicher) { $('leer').dataset.sicher = 1; $('leer').textContent = 'Wirklich alles löschen?'; $('leer').classList.add('rotknopf'); return; } delete S.runden[i]; bildwahl(i); });
+}
+function geschichtenwahl() {
+  if (Z.punkte >= VOLL) return ende();
+  const [a,b] = figuren();
+  zeige('Welche Geschichte erzählst du mir?', `<button class="ja" id="zufall">Such du eine aus!</button><div class="bilder">${GESCHICHTEN.map(g => `<button data-e="${g.id}">${kachel(g.b[0], a, b || a)}<span>${g.name}${S.erzaehlt.includes(g.id) ? '<br>schon erzählt' : ''}</span></button>`).join('')}</div>`);
+  document.body.className = 'menue';
+  const auf = id => los(() => { ziehGeschichte(id); geschichteSprechen(); });
+  klick('zufall', () => auf());
+  document.querySelectorAll('[data-e]').forEach(x => x.addEventListener('click', () => auf(x.dataset.e)));
 }
 
 // ---------- Bildergeschichten: zu 4 Bildern frei erzählen ----------
@@ -541,18 +588,18 @@ const EXTRAS = {
 };
 // Bild: [Grund, [Motiv, x, y, Größe in % der Kachel], ...]; A und B sind Figuren aus der Familie
 const GESCHICHTEN = [
-  {id:'schluessel', text:a=>`${a} findet im Schrank einen Schlüssel.<br>Zu welchem Schloss gehört er?`, b:[['zimmer',['schrank',4,12,74],['A',62,46,52]],['zimmer',['A',6,40,60],['schluessel',62,20,48]],['tag',['schloss',36,12,76],['A',4,58,46]],['nacht',['schatz',8,48,56],['frage',68,20,44]]]},
-  {id:'schule', text:a=>`${a} schläft in der Zauberschule ein.<br>Beim Aufwachen ist alles anders!`, b:[['zimmer',['A',12,42,60],['schlaf',62,8,42]],['zimmer',['funken',6,4,90],['zauberstab',36,34,50]],['see',['frosch',26,40,66]],['zimmer',['frosch',4,54,50],['B',58,42,56],['frage',36,4,34]]]},
-  {id:'schuh', text:a=>`${a} sucht einen Schuh.<br>Wer hat ihn versteckt?`, b:[['zimmer',['A',12,40,60],['frage',70,10,36]],['nacht',['gespenst',10,16,66],['schuh',66,62,42]],['nacht',['A',4,44,56],['gespenst',58,24,58]],['tag',['gespenst',8,28,54],['schuh',62,62,44],['herz',66,18,32]]]},
-  {id:'muschel', text:(a,b)=>`${a} und ${b} tauchen nach einer Muschel.<br>Was ist darin?`, b:[['see',['schiff',18,14,70],['A',4,8,34],['B',74,10,34]],['wasser',['muschel',50,56,50],['fisch',6,14,48]],['wasser',['muschel',28,52,54],['stern',38,12,42]],['nacht',['stern',36,2,44],['A',4,50,50],['B',58,50,50]]]},
-  {id:'schwein', text:()=>'Ein Schwein will ins Schloss.<br>Aber wer liegt da vor der Tür?', b:[['tag',['schloss',44,8,66],['schwein',2,58,48]],['tag',['schlange',42,34,62],['schwein',2,60,44]],['tag',['schwein',2,48,50],['schokolade',44,14,34],['schlange',58,46,54]],['zimmer',['schwein',2,48,50],['schlange',54,46,52],['herz',42,10,28]]]},
-  {id:'schneemann', text:a=>`Der Schneemann schwitzt!<br>Kann ${a} ihm helfen?`, b:[['schnee',['schneemann',24,18,72]],['tag',['schneemann',8,38,62],['sonne',64,4,44]],['tag',['schneemann',34,40,60],['schirm',30,0,64],['A',0,62,42]],['schnee',['schneemann',48,28,62],['A',2,54,50],['schlitten',30,76,36]]]},
-  {id:'rennen', text:()=>'Die Schnecke und der Hirsch laufen um die Wette.<br>Wer gewinnt?', b:[['tag',['schnecke',2,56,48],['hirsch',54,26,62]],['tag',['hirsch',8,34,62],['schlaf',62,6,42]],['tag',['schnecke',20,48,56],['stiefel',74,58,30]],['tag',['schnecke',4,54,50],['stern',14,8,44],['hirsch',60,40,52]]]},
-  {id:'schrank', text:a=>`Im Schrank raschelt es.<br>${a} macht die Tür auf!`, b:[['zimmer',['schrank',36,4,82],['frage',4,8,34],['A',0,58,44]],['zimmer',['spinne',22,4,76]],['zimmer',['spinne',44,10,64],['schal',4,48,48]],['zimmer',['tisch',28,50,60],['schokolade',44,30,28],['A',0,46,46],['spinne',76,34,44]]]},
-  {id:'schaf', text:()=>'Ein Schaf findet einen Zauberstab.<br>Was zaubert es?', b:[['tag',['schaf',4,42,58],['zauberstab',62,44,46]],['tag',['funken',6,2,90],['schaf',28,46,50]],['tag',['schmetterling',18,8,72]],['tag',['schaf',4,50,52],['frage',58,12,48]]]},
-  {id:'seefahrt', text:a=>`${a} fährt mit dem Schiff los.<br>Was taucht da aus dem Wasser auf?`, b:[['see',['schiff',26,18,68],['A',2,8,40]],['see',['schiff',2,34,52],['schlange',52,30,62]],['see',['schildkroete',46,50,60],['schiff',2,20,48]],['tag',['A',2,44,54],['schatz',50,48,54],['herz',40,8,30]]]},
-  {id:'geschenk', text:(a,b)=>`${a} schenkt ${b} eine Schachtel.<br>Da bewegt sich etwas!`, b:[['zimmer',['A',0,44,54],['schachtel',34,52,38],['B',60,44,54]],['zimmer',['schachtel',20,38,66],['frage',38,2,38]],['zimmer',['schachtel',8,50,50],['frosch',54,28,54]],['see',['frosch',4,52,48],['B',62,40,52],['schwan',36,24,40]]]},
-  {id:'dusche', text:()=>'Das Schwein ist schmutzig.<br>Die Dusche spritzt in alle Richtungen!', b:[['tag',['schwein',16,34,70],['busch',78,36,40]],['zimmer',['dusche',26,2,74],['schwein',30,60,46]],['zimmer',['schwamm',4,8,42],['schwein',30,42,60],['schaf',66,4,42]],['nacht',['schwein',4,44,56],['schaf',52,44,56],['schlaf',38,4,34]]]},
+  {id:'schluessel', name:'Der Schlüssel', text:a=>`${a} findet im Schrank einen Schlüssel.<br>Zu welchem Schloss gehört er?`, b:[['zimmer',['schrank',4,12,74],['A',62,46,52]],['zimmer',['A',6,40,60],['schluessel',62,20,48]],['tag',['schloss',36,12,76],['A',4,58,46]],['nacht',['schatz',8,48,56],['frage',68,20,44]]]},
+  {id:'schule', name:'In der Zauberschule', text:a=>`${a} schläft in der Zauberschule ein.<br>Beim Aufwachen ist alles anders!`, b:[['zimmer',['A',12,42,60],['schlaf',62,8,42]],['zimmer',['funken',6,4,90],['zauberstab',36,34,50]],['see',['frosch',26,40,66]],['zimmer',['frosch',4,54,50],['B',58,42,56],['frage',36,4,34]]]},
+  {id:'schuh', name:'Wo ist der Schuh?', text:a=>`${a} sucht einen Schuh.<br>Wer hat ihn versteckt?`, b:[['zimmer',['A',12,40,60],['frage',70,10,36]],['nacht',['gespenst',10,16,66],['schuh',66,62,42]],['nacht',['A',4,44,56],['gespenst',58,24,58]],['tag',['gespenst',8,28,54],['schuh',62,62,44],['herz',66,18,32]]]},
+  {id:'muschel', name:'Die Muschel', text:(a,b)=>`${a} und ${b} tauchen nach einer Muschel.<br>Was ist darin?`, b:[['see',['schiff',18,14,70],['A',4,8,34],['B',74,10,34]],['wasser',['muschel',50,56,50],['fisch',6,14,48]],['wasser',['muschel',28,52,54],['stern',38,12,42]],['nacht',['stern',36,2,44],['A',4,50,50],['B',58,50,50]]]},
+  {id:'schwein', name:'Schwein und Schlange', text:()=>'Ein Schwein will ins Schloss.<br>Aber wer liegt da vor der Tür?', b:[['tag',['schloss',44,8,66],['schwein',2,58,48]],['tag',['schlange',42,34,62],['schwein',2,60,44]],['tag',['schwein',2,48,50],['schokolade',44,14,34],['schlange',58,46,54]],['zimmer',['schwein',2,48,50],['schlange',54,46,52],['herz',42,10,28]]]},
+  {id:'schneemann', name:'Der Schneemann schwitzt', text:a=>`Der Schneemann schwitzt!<br>Kann ${a} ihm helfen?`, b:[['schnee',['schneemann',24,18,72]],['tag',['schneemann',8,38,62],['sonne',64,4,44]],['tag',['schneemann',34,40,60],['schirm',30,0,64],['A',0,62,42]],['schnee',['schneemann',48,28,62],['A',2,54,50],['schlitten',30,76,36]]]},
+  {id:'rennen', name:'Das Wettrennen', text:()=>'Die Schnecke und der Hirsch laufen um die Wette.<br>Wer gewinnt?', b:[['tag',['schnecke',2,56,48],['hirsch',54,26,62]],['tag',['hirsch',8,34,62],['schlaf',62,6,42]],['tag',['schnecke',20,48,56],['stiefel',74,58,30]],['tag',['schnecke',4,54,50],['stern',14,8,44],['hirsch',60,40,52]]]},
+  {id:'schrank', name:'Es raschelt im Schrank', text:a=>`Im Schrank raschelt es.<br>${a} macht die Tür auf!`, b:[['zimmer',['schrank',36,4,82],['frage',4,8,34],['A',0,58,44]],['zimmer',['spinne',22,4,76]],['zimmer',['spinne',44,10,64],['schal',4,48,48]],['zimmer',['tisch',28,50,60],['schokolade',44,30,28],['A',0,46,46],['spinne',76,34,44]]]},
+  {id:'schaf', name:'Das Zauberschaf', text:()=>'Ein Schaf findet einen Zauberstab.<br>Was zaubert es?', b:[['tag',['schaf',4,42,58],['zauberstab',62,44,46]],['tag',['funken',6,2,90],['schaf',28,46,50]],['tag',['schmetterling',18,8,72]],['tag',['schaf',4,50,52],['frage',58,12,48]]]},
+  {id:'seefahrt', name:'Die Seefahrt', text:a=>`${a} fährt mit dem Schiff los.<br>Was taucht da aus dem Wasser auf?`, b:[['see',['schiff',26,18,68],['A',2,8,40]],['see',['schiff',2,34,52],['schlange',52,30,62]],['see',['schildkroete',46,50,60],['schiff',2,20,48]],['tag',['A',2,44,54],['schatz',50,48,54],['herz',40,8,30]]]},
+  {id:'geschenk', name:'Die Schachtel', text:(a,b)=>`${a} schenkt ${b} eine Schachtel.<br>Da bewegt sich etwas!`, b:[['zimmer',['A',0,44,54],['schachtel',34,52,38],['B',60,44,54]],['zimmer',['schachtel',20,38,66],['frage',38,2,38]],['zimmer',['schachtel',8,50,50],['frosch',54,28,54]],['see',['frosch',4,52,48],['B',62,40,52],['schwan',36,24,40]]]},
+  {id:'dusche', name:'Schwein unter der Dusche', text:()=>'Das Schwein ist schmutzig.<br>Die Dusche spritzt in alle Richtungen!', b:[['tag',['schwein',16,34,70],['busch',78,36,40]],['zimmer',['dusche',26,2,74],['schwein',30,60,46]],['zimmer',['schwamm',4,8,42],['schwein',30,42,60],['schaf',66,4,42]],['nacht',['schwein',4,44,56],['schaf',52,44,56],['schlaf',38,4,34]]]},
 ];
 const kachel = ([grund,...teile], a, b) => svg('0 0 120 120', GRUENDE[grund]+teile.map(([m,x,y,w]) => {
   const fig = m === 'A' ? a : m === 'B' ? b : null, vb = fig ? fig.bild.match(/viewBox="0 0 (\d+)/)[1] : 120;
@@ -573,10 +620,10 @@ function geschichteSprechen() {
     if (rekorder) return rekorder.stop();
     const b = $('rec'); b.disabled = true;
     try {
-      await aufnehmen(ERZAEHL_SEK, blob => { if (blob) url = URL.createObjectURL(blob); geschichteHoeren(); });
+      if (!await aufnehmen(ERZAEHL_SEK, blob => { if (blob) url = URL.createObjectURL(blob); geschichteHoeren(); })) return;
       b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
       $('tipp').textContent = 'Ich höre zu. Geschichte aus? Tipp noch einmal!';
-    } catch (e) { stromAus(); rekorder = null; ohneMikro = grund(e); geschichteSprechen(); }
+    } catch (e) { stromAus(); rekorder = null; if (!b.isConnected) return; ohneMikro = grund(e); geschichteSprechen(); }
   });
 }
 function geschichteHoeren() {
@@ -586,9 +633,9 @@ function geschichteHoeren() {
   klick('fertig', geschichteMalen);
 }
 function geschichteMalen() {
-  Z.tropfen += 18/Z.anzahl; verdiene(5);
+  belohne(9, 5); if (!S.erzaehlt.includes(gesch().g.id)) { S.erzaehlt.push(gesch().g.id); merken(); }
   const n = []; let fertig = false;
-  zeige(`5 Münzen und ${18/Z.anzahl} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
+  zeige(`5 Münzen und ${Z.tropfen} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
     `${tropfen()}${palette()}<button class="rund" id="next" aria-label="Weiter">${I.weiter}</button>${muenzen()}`,
     `<p>Eltern: anhören und zählen.</p><div class="woerter">${url ? '<button id="play">Anhören</button>' : ''}<button id="gut">Richtig: 0</button><button id="weg">Gefehlt: 0</button><button id="undo">Zurück</button><button class="ok" id="ok" disabled>Fertig</button></div>`);
   malbar(() => { if (!Z.tropfen) sage('Schön! Gefällt es dir?<br>Dann tipp auf den Pfeil.'); });
@@ -598,7 +645,7 @@ function geschichteMalen() {
   const bewerten = () => {
     fertig = true; ton?.pause();
     const r = n.filter(Boolean).length;
-    Z.urteile.push({alle:n.length, ok:r, fehlt:[]});
+    Z.urteile.push({alle:n.length, ok:r, fehlt:[]}); sichern();
     $('eltern').innerHTML = `<p>Eltern: Danke, ${r} von ${n.length} notiert.</p>`;
   };
   klick('ok', bewerten);
@@ -625,10 +672,10 @@ function sprechen() {
     if (rekorder) return rekorder.stop();
     const b = $('rec'); b.disabled = true;
     try {
-      await aufnehmen(MAX_SEK, blob => { if (blob) url = URL.createObjectURL(blob); hoeren(); });
+      if (!await aufnehmen(MAX_SEK, blob => { if (blob) url = URL.createObjectURL(blob); hoeren(); })) return;
       b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
       $('tipp').textContent = 'Ich höre zu. Fertig? Tipp noch einmal!';
-    } catch (e) { stromAus(); rekorder = null; ohneMikro = grund(e); sprechen(); }
+    } catch (e) { stromAus(); rekorder = null; if (!b.isConnected) return; ohneMikro = grund(e); sprechen(); }
   });
 }
 
@@ -664,7 +711,7 @@ function malbar(danach) {
       if (!Z.farben[id]) { if (!Z.tropfen) return sage('Deine Tropfen sind leer.<br>Du kannst bunte Stellen noch ändern.'); Z.tropfen--; }
       Z.farben[id] = Z.pinsel; g.setAttribute('fill', Z.pinsel);
       $('nebel').setAttribute('opacity', nebelwert());
-      $('tropfen').outerHTML = tropfen(); danach();
+      $('tropfen').outerHTML = tropfen(); sichern(); danach();
     };
     g.addEventListener('click', mal);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mal(); } });
@@ -672,10 +719,10 @@ function malbar(danach) {
 }
 
 function malen() {
-  Z.tropfen += TROPFEN; verdiene(1);
+  belohne(TROPFEN, 1);
   const ziele = [satz().m.verb, ...satz().bilder.map(w => WOERTER[w].wort)], fehlt = new Set();
   let bewertet = false;
-  zeige(`Eine Münze und ${TROPFEN} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
+  zeige(`Eine Münze und ${Z.tropfen} Tropfen Farbe für dich!<br>Such eine Farbe aus und tipp ins Bild.`,
     `${tropfen()}${palette()}<button class="rund" id="next" aria-label="Weiter">${I.weiter}</button>${muenzen()}`,
     `<p>Eltern: Wo hat ein SCH gefehlt?</p><div class="woerter">${ziele.map((w,i) => `<button data-i="${i}" aria-pressed="false">${w}</button>`).join('')}<button class="ok" id="ok">Alle da</button>${url ? '<button id="play">Anhören</button>' : ''}</div>`);
   malbar(() => { if (!Z.tropfen) sage('Schön! Gefällt es dir?<br>Dann tipp auf den Pfeil.'); });
@@ -686,7 +733,7 @@ function malen() {
   }));
   const bewerten = () => {
     bewertet = true;
-    Z.urteile.push({alle:ziele.length, ok:ziele.length-fehlt.size, fehlt:[...fehlt].map(i => ziele[i])});
+    Z.urteile.push({alle:ziele.length, ok:ziele.length-fehlt.size, fehlt:[...fehlt].map(i => ziele[i])}); sichern();
     if ((fehlt.size === 0) === (Z.wahl === 'alle')) { verdiene(1); sage('Eine Extra-Münze!<br>Du hast genau hingehört.'); }
     $('eltern').innerHTML = '<p>Eltern: Danke, notiert.</p>';
   };
@@ -697,15 +744,21 @@ function malen() {
   });
 }
 
-function weiter() { Z.nochmal = false; Z.wahl = null; Z.nr++; if (Z.nr < Z.anzahl) return Z.art === 'satz' ? sprechen() : geschichteSprechen(); ende(); }
+function weiter() {
+  Z.nochmal = false; Z.wahl = null; Z.nr++;
+  if (Z.punkte >= VOLL) return ende();
+  if (Z.art === 'geschichte') return geschichtenwahl();
+  if (Z.nr >= Z.saetze.length) ziehSaetze();
+  sprechen();
+}
 
 function ende() {
   verwerfen();
   const alle = Z.urteile.reduce((s,u) => s+u.alle,0), ok = Z.urteile.reduce((s,u) => s+u.ok,0), weg = Z.urteile.flatMap(u => u.fehlt);
-  if (!Z.fertig) { Z.fertig = true; S.galerie = [...S.galerie, {bild:Z.bild, farben:Z.farben}].slice(-24); S.bild = (Z.bild+1) % SZENEN.length; merken(); }
+  if (!Z.fertig) { Z.fertig = true; S.galerie = [...S.galerie, {bild:Z.bild, farben:Z.farben}].slice(-24); delete S.runden[Z.bild]; S.bild = (Z.bild+1) % SZENEN.length; merken(); }
   zeige(`${szene().fertig}<br>Mal weiter, wenn du magst.`,
-    `${tropfen()}${palette()}${muenzen()}<div class="reihe"><button id="schrank">Prinzessin umziehen</button><button id="neu" class="ja">Nächstes Bild</button></div>`,
-    `<details><summary>Für Eltern: Ergebnis</summary><p>${alle ? `${ok} von ${alle} SCH richtig (${Math.round(ok/alle*100)} %), ${Z.urteile.length} von ${Z.anzahl} ${Z.art === 'satz' ? 'Sätzen' : 'Geschichten'} bewertet.` : 'Nichts bewertet.'} ${weg.length ? 'Gefehlt bei: '+[...new Set(weg)].map(w => `${w} (${weg.filter(x => x===w).length}×)`).join(', ')+'.' : ''}</p><p>Wird noch nicht gespeichert.</p></details>`);
+    `${tropfen()}${palette()}${muenzen()}<div class="reihe"><button id="schrank">Prinzessin umziehen</button><button id="neu" class="ja">Zum Menü</button></div>`,
+    `<details><summary>Für Eltern: Ergebnis</summary><p>${alle ? `${ok} von ${alle} SCH richtig (${Math.round(ok/alle*100)} %), ${Z.urteile.length} von ${Z.schritte} Aufgaben bewertet.` : 'Nichts bewertet.'} ${weg.length ? 'Gefehlt bei: '+[...new Set(weg)].map(w => `${w} (${weg.filter(x => x===w).length}×)`).join(', ')+'.' : ''}</p><p>Wird noch nicht gespeichert.</p></details>`);
   malbar(merken);
   klick('schrank', () => schrank(ende));
   klick('neu', start);
@@ -741,26 +794,25 @@ function erzaehlen() {
   verwerfen();
   zeige(THEMEN[S.messungen.length % THEMEN.length], `<button class="rund" id="rec" aria-label="Aufnahme starten">${I.mikro}</button><p class="tipp" id="tipp">Tipp und erzähl!</p><div class="zeit" id="zeit" hidden><i></i></div>`,
     `<button id="zurueck">Abbrechen</button><p class="fehler" id="mfehler"></p>`);
-  let weg = false;
-  klick('zurueck', () => { weg = true; if (rekorder) rekorder.stop(); else start(); });
+  klick('zurueck', start);
   klick('rec', async () => {
     if (rekorder) return rekorder.stop();
     const b = $('rec'); b.disabled = true;
     try {
       let von = 0;
-      await aufnehmen(MESS_SEK, async teile => {
-        if (weg || !teile) return start();
+      const lief = await aufnehmen(MESS_SEK, async teile => {
+        if (!teile) return start();
         const id = Date.now(), dauer = Math.min(MESS_SEK, Math.round((performance.now()-von)/1000));
         const daten = await teile.arrayBuffer(); tonDaten.set(teile, daten);
         const sicherDa = await tonSichern(id, teile);
         S.messungen.push({id, dauer, richtig:null, falsch:null}); verdiene(3);
         danke(id, sicherDa);
       });
-      von = performance.now(); ohneMikro = '';
-      if (weg) return rekorder?.stop();
+      if (!lief) return;
+      von = performance.now(); ohneMikro = ''; mikroOk = true;
       b.innerHTML = I.stopp; b.classList.add('an'); b.setAttribute('aria-label','Aufnahme beenden'); b.disabled = false;
       $('tipp').textContent = 'Ich höre dir zu.'; $('zeit').hidden = false;
-    } catch (e) { stromAus(); rekorder = null; if (weg) return; b.disabled = false; $('mfehler').textContent = grund(e).replace(' Ohne Aufnahme geht es trotzdem weiter.', ' Die Messung braucht eine Aufnahme.'); }
+    } catch (e) { stromAus(); rekorder = null; if (!b.isConnected) return; b.disabled = false; $('mfehler').textContent = grund(e).replace(' Ohne Aufnahme geht es trotzdem weiter.', ' Die Messung braucht eine Aufnahme.'); }
   });
 }
 
@@ -770,7 +822,7 @@ function danke(id, sicherDa) {
   klick('heim', start); klick('zaehlen', () => zaehlen(id));
 }
 
-const elternseite = html => { verwerfen(); $('bild').innerHTML = ausmalbild(); $('bild').className = ''; $('kind').innerHTML = `<div class="seite">${html}</div>`; $('eltern').innerHTML = ''; $('spiel').scrollTop = 0; };
+const elternseite = html => { verwerfen(); ansicht++; document.body.className = ''; $('haus').hidden = false; $('bild').innerHTML = ausmalbild(); $('bild').className = ''; $('kind').innerHTML = `<div class="seite">${html}</div>`; $('eltern').innerHTML = ''; $('spiel').scrollTop = 0; };
 
 const LAGEN = ['Anfang','Mitte','Ende'];
 const lageText = m => m.lage.map(([r,f],i) => r+f ? `${LAGEN[i]} ${r} von ${r+f}` : '').filter(Boolean).join(', ');
@@ -796,7 +848,7 @@ async function zaehlen(id) {
   klick('spaeter', () => { zurueck = true; verlauf(); });
   klick('sichern', () => { zurueck = true; m.lage = summe(); m.richtig = m.lage.reduce((s,x) => s+x[0],0); m.falsch = m.lage.reduce((s,x) => s+x[1],0); merken(); verlauf(); });
   const blob = await tonHolen(id);
-  if (zurueck) return;
+  if (zurueck || !$('hoer')) return;
   if (!blob) { $('zfehler').textContent = 'Die Aufnahme ist in diesem Browser nicht mehr vorhanden.'; return; }
   url = URL.createObjectURL(blob); ton = new Audio(url); const t = ton;
   for (const b of ['hoer','fuenf','langsam']) $(b).disabled = false;
@@ -864,7 +916,9 @@ matchMedia('(orientation:portrait)').addEventListener('change', () => {
   if (!$('nebel')) return;
   const [v,a] = rahmen(), e = $('bild').firstElementChild; e.setAttribute('viewBox', v); e.setAttribute('preserveAspectRatio', a);
 });
+klick('haus', start);
 start();
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 navigator.storage?.persist?.().catch(() => {});   // bittet den Browser, den Spielstand nicht zu löschen
 }
